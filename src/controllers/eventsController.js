@@ -75,18 +75,18 @@ export function updateEvent(req, res) {
   res.json(events[index]);
 }
 
-export function deleteEvent(req, res) {
+export async function deleteEvent(req, res) {
   const id = Number(req.params.id);
 
   if (Number.isNaN(id)) {
     return res.status(400).json({ error: "id must be a number" });
   }
-  const index = events.findIndex((e) => e.id === id);
 
-  if (index === -1) {
+  const result = await pool.query("DELETE FROM events WHERE id = $1", [id]);
+
+  if (result.rowCount === 0) {
     return res.status(404).json({ error: "Event not found" });
   }
 
-  events.splice(index, 1);
   res.status(204).end();
 }
