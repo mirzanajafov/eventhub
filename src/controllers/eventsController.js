@@ -46,13 +46,17 @@ export async function getEvent(req, res) {
   res.json(event);
 }
 
-export function createEvent(req, res) {
+export async function createEvent(req, res) {
   const { title, city, category, price, capacity, startsAt } = req.body;
-  const id = Math.max(...events.map((e) => e.id)) + 1;
-  const event = { id, title, city, category, price, capacity, startsAt };
 
-  events.push(event);
-  res.status(201).json(event);
+  const result = await pool.query(
+    `INSERT INTO events (title, city, category, price, capacity, starts_at)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING ${COLUMNS}`,
+    [title, city, category, price, capacity, startsAt]
+  );
+
+  res.status(201).json(result.rows[0]);
 }
 
 export function updateEvent(req, res) {
