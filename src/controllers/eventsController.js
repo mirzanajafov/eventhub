@@ -1,22 +1,9 @@
+import { pool } from "../db/pool.js";
 import { events } from "../data/events.js";
 
-export function listEvents(req, res) {
-  const { city, category, maxPrice } = req.query;
-  let result = events;
-
-  if (city) {
-    result = result.filter((e) => e.city.toLowerCase() === city.toLowerCase());
-  }
-
-  if (category) {
-    result = result.filter((e) => e.category === category);
-  }
-
-  if (maxPrice) {
-    result = result.filter((e) => e.price <= Number(maxPrice));
-  }
-
-  res.json(result);
+export async function listEvents(req, res) {
+  const result = await pool.query("SELECT * FROM events");
+  res.json(result.rows);
 }
 
 export function getEvent(req, res) {
