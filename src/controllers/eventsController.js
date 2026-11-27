@@ -4,7 +4,7 @@ import { events } from "../data/events.js";
 const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt"`;
 
 export async function listEvents(req, res) {
-  const { city } = req.query;
+  const { city, category, maxPrice } = req.query;
   const conditions = [];
   const params = [];
 
@@ -13,10 +13,18 @@ export async function listEvents(req, res) {
     conditions.push(`lower(city) = lower($${params.length})`);
   }
 
+  if (category) {
+    params.push(category);
+    conditions.push(`category = $${params.length}`);
+  }
+
+  if (maxPrice) {
+    params.push(maxPrice);
+    conditions.push(`price <= $${params.length}`);
+  }
+
   const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
   const sql = `SELECT ${COLUMNS} FROM events ${where} ORDER BY id`;
-  console.log(sql, params);
-
   const result = await pool.query(sql, params);
   res.json(result.rows);
 }
