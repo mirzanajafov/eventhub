@@ -59,20 +59,31 @@ export async function createEvent(req, res) {
   res.status(201).json(result.rows[0]);
 }
 
-export function updateEvent(req, res) {
+export async function updateEvent(req, res) {
   const id = Number(req.params.id);
 
   if (Number.isNaN(id)) {
     return res.status(400).json({ error: "id must be a number" });
   }
-  const index = events.findIndex((e) => e.id === id);
 
-  if (index === -1) {
+  const found = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
+  const old = found.rows[0];
+
+  if (!old) {
     return res.status(404).json({ error: "Event not found" });
   }
 
-  events[index] = { ...events[index], ...req.body, id };
-  res.json(events[index]);
+  const event = { ...old, ...req.body };
+
+  const result = await pool.query(
+    `UPDATE events
+     SET title = $1, city = $2, category = $3, price = $4, capacity = $5, starts_at = $6
+     WHERE id = $7
+     RETURNING ${COLUMNS}`,
+    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, id]
+  );
+
+  res.json(result.rows[0]);
 }
 
 export async function deleteEvent(req, res) {
