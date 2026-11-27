@@ -1,8 +1,10 @@
 import { pool } from "../db/pool.js";
 import { events } from "../data/events.js";
 
+const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt"`;
+
 export async function listEvents(req, res) {
-  const result = await pool.query("SELECT * FROM events");
+  const result = await pool.query(`SELECT ${COLUMNS} FROM events ORDER BY id`);
   res.json(result.rows);
 }
 
