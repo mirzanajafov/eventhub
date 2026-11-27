@@ -1,5 +1,4 @@
 import { pool } from "../db/pool.js";
-import { events } from "../data/events.js";
 
 const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt"`;
 
