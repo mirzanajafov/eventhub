@@ -5,15 +5,19 @@ const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "start
 
 export async function listEvents(req, res) {
   const { city } = req.query;
-  let sql = `SELECT ${COLUMNS} FROM events`;
+  const conditions = [];
+  const params = [];
 
   if (city) {
-    sql += ` WHERE city = '${city}'`;
+    params.push(city);
+    conditions.push(`lower(city) = lower($${params.length})`);
   }
 
-  sql += " ORDER BY id";
-  console.log(sql);
-  const result = await pool.query(sql);
+  const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+  const sql = `SELECT ${COLUMNS} FROM events ${where} ORDER BY id`;
+  console.log(sql, params);
+
+  const result = await pool.query(sql, params);
   res.json(result.rows);
 }
 
