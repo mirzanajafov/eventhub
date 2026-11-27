@@ -8,14 +8,15 @@ export async function listEvents(req, res) {
   res.json(result.rows);
 }
 
-export function getEvent(req, res) {
+export async function getEvent(req, res) {
   const id = Number(req.params.id);
 
   if (Number.isNaN(id)) {
     return res.status(400).json({ error: "id must be a number" });
   }
 
-  const event = events.find((e) => e.id === id);
+  const result = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
+  const event = result.rows[0];
 
   if (!event) {
     return res.status(404).json({ error: "Event not found" });
