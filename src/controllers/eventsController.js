@@ -4,7 +4,16 @@ import { events } from "../data/events.js";
 const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt"`;
 
 export async function listEvents(req, res) {
-  const result = await pool.query(`SELECT ${COLUMNS} FROM events ORDER BY id`);
+  const { city } = req.query;
+  let sql = `SELECT ${COLUMNS} FROM events`;
+
+  if (city) {
+    sql += ` WHERE city = '${city}'`;
+  }
+
+  sql += " ORDER BY id";
+  console.log(sql);
+  const result = await pool.query(sql);
   res.json(result.rows);
 }
 
