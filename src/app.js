@@ -11,7 +11,7 @@ app.use(logger);
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.json({ name: "EventHub API", version: "0.9.0" });
+  res.json({ name: "EventHub API", version: "0.10.0" });
 });
 
 app.use("/events", eventsRouter);
