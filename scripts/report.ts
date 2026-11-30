@@ -16,7 +16,28 @@ function totalCapacity(events: Event[]): number {
   return total;
 }
 
+function formatPrice(price: number): string {
+  if (price === 0) {
+    return "free";
+  }
+  return `${price.toFixed(2)} AZN`;
+}
+
+function formatEvent(event: Event): string {
+  return `#${event.id} ${event.title} · ${event.city} · ${formatPrice(event.price)}`;
+}
+
+function freeEvents(events: Event[]): Event[] {
+  return events.filter((event) => event.price === 0);
+}
+
 const events = await fetchEvents();
 
 console.log(`EventHub report · ${events.length} events`);
 console.log(`Total capacity: ${totalCapacity(events)}`);
+console.log(`Free events: ${freeEvents(events).length}`);
+
+console.log("");
+for (const event of events) {
+  console.log(formatEvent(event));
+}
