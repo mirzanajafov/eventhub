@@ -31,6 +31,10 @@ function freeEvents(events: Event[]): Event[] {
   return events.filter((event) => event.price === 0);
 }
 
+function eventsInCity(events: Event[], city: string): Event[] {
+  return events.filter((event) => event.city === city);
+}
+
 const events = await fetchEvents();
 
 console.log(`EventHub report · ${events.length} events`);
@@ -41,3 +45,7 @@ console.log("");
 for (const event of events) {
   console.log(formatEvent(event));
 }
+
+const baku = eventsInCity(events, "Baku");
+console.log("");
+console.log(`Baku: ${baku.length} events, capacity ${totalCapacity(baku)}`);
