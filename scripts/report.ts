@@ -35,6 +35,22 @@ function eventsInCity(events: Event[], city: string): Event[] {
   return events.filter((event) => event.city === city);
 }
 
+function eventsInCategory(events: Event[], category: string): Event[] {
+  return events.filter((event) => event.category === category);
+}
+
+function averagePrice(events: Event[]): number {
+  if (events.length === 0) {
+    return 0;
+  }
+
+  let sum = 0;
+  for (const event of events) {
+    sum += event.price;
+  }
+  return sum / events.length;
+}
+
 const events = await fetchEvents();
 
 console.log(`EventHub report · ${events.length} events`);
@@ -49,3 +65,6 @@ for (const event of events) {
 const baku = eventsInCity(events, "Baku");
 console.log("");
 console.log(`Baku: ${baku.length} events, capacity ${totalCapacity(baku)}`);
+console.log(`tech: ${eventsInCategory(events, "tech").length} events`);
+console.log(`Average price: ${averagePrice(events).toFixed(2)} AZN`);
+console.log(`Gabala average price: ${averagePrice(eventsInCity(events, "Gabala")).toFixed(2)} AZN`);
