@@ -2,7 +2,7 @@
 
 Node.js backend kursunun dərs layihəsi — tədbir və bilet platforması. Hər dərs bu repo-nu bir addım irəli aparır.
 
-Stack: Node.js 24 · Express 5 · PostgreSQL 18 (Docker Compose) · `pg` · Postman.
+Stack: Node.js 24 · Express 5 · PostgreSQL 18 (Docker Compose) · `pg` · TypeScript 7 (`tsc`, `tsx`) · Postman.
 
 ## Hər dərsin əvvəlində
 
@@ -43,6 +43,13 @@ docker compose up -d --wait   # Postgres
 npm run db:reset              # cədvəl + 7 tədbir
 cp .env.example .env          # Dərs 9-dan
 npm run dev
+```
+
+TypeScript (Dərs 10-dan) — server işləyərkən ikinci terminalda:
+
+```bash
+npm run typecheck             # tsc --noEmit: tipləri yoxlayır, susursa — səhv yoxdur
+npm run report                # tsx scripts/report.ts: API-dən hesabat
 ```
 
 Postman: Import → `postman/eventhub.postman_collection.json` → Replace.
