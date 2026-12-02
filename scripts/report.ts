@@ -1,4 +1,4 @@
-import type { Event, EventStatus } from "../src/types/event.js";
+import type { Category, Event, EventStatus } from "../src/types/event.js";
 
 const API_URL = "http://localhost:3000/events";
 
@@ -24,7 +24,11 @@ function formatPrice(price: number): string {
 }
 
 function formatEvent(event: Event): string {
-  return `#${event.id} ${event.title} · ${event.city} · ${formatPrice(event.price)}`;
+  const line = `#${event.id} ${event.title} · ${event.city} · ${formatPrice(event.price)}`;
+  if (event.status === "PUBLISHED") {
+    return line;
+  }
+  return `${line} · ${event.status}`;
 }
 
 function freeEvents(events: Event[]): Event[] {
@@ -39,7 +43,7 @@ function eventsInCity(events: Event[], city: string): Event[] {
   return events.filter((event) => event.city === city);
 }
 
-function eventsInCategory(events: Event[], category: string): Event[] {
+function eventsInCategory(events: Event[], category: Category): Event[] {
   return events.filter((event) => event.category === category);
 }
 
@@ -69,7 +73,6 @@ for (const event of events) {
 const baku = eventsInCity(events, "Baku");
 console.log("");
 console.log(`Baku: ${baku.length} events, capacity ${totalCapacity(baku)}`);
-console.log(`tech: ${eventsInCategory(events, "tech").length} events`);
 console.log(`Average price: ${averagePrice(events).toFixed(2)} AZN`);
 console.log(`Gabala average price: ${averagePrice(eventsInCity(events, "Gabala")).toFixed(2)} AZN`);
 
@@ -77,4 +80,10 @@ const STATUSES: EventStatus[] = ["DRAFT", "PUBLISHED", "CANCELLED"];
 console.log("");
 for (const status of STATUSES) {
   console.log(`${status}: ${eventsWithStatus(events, status).length}`);
+}
+
+const CATEGORIES: Category[] = ["tech", "music", "sport", "food"];
+console.log("");
+for (const category of CATEGORIES) {
+  console.log(`${category}: ${eventsInCategory(events, category).length}`);
 }
