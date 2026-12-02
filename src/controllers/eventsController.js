@@ -1,6 +1,6 @@
 import { pool } from "../db/pool.js";
 
-const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt"`;
+const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt", status`;
 
 export async function listEvents(req, res) {
   const { city, category, maxPrice } = req.query;
@@ -46,13 +46,13 @@ export async function getEvent(req, res) {
 }
 
 export async function createEvent(req, res) {
-  const { title, city, category, price, capacity, startsAt } = req.body;
+  const { title, city, category, price, capacity, startsAt, status = "PUBLISHED" } = req.body;
 
   const result = await pool.query(
-    `INSERT INTO events (title, city, category, price, capacity, starts_at)
-     VALUES ($1, $2, $3, $4, $5, $6)
+    `INSERT INTO events (title, city, category, price, capacity, starts_at, status)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
      RETURNING ${COLUMNS}`,
-    [title, city, category, price, capacity, startsAt]
+    [title, city, category, price, capacity, startsAt, status]
   );
 
   res.status(201).json(result.rows[0]);
@@ -76,10 +76,10 @@ export async function updateEvent(req, res) {
 
   const result = await pool.query(
     `UPDATE events
-     SET title = $1, city = $2, category = $3, price = $4, capacity = $5, starts_at = $6
-     WHERE id = $7
+     SET title = $1, city = $2, category = $3, price = $4, capacity = $5, starts_at = $6, status = $7
+     WHERE id = $8
      RETURNING ${COLUMNS}`,
-    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, id]
+    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status, id]
   );
 
   res.json(result.rows[0]);

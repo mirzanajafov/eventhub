@@ -1260,6 +1260,172 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Dərs 11 — status",
+      "item": [
+        {
+          "name": "00 · GET /events — status sahəsi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01 · GET /events/7 — DRAFT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 · POST /events — DRAFT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"category\": \"sport\",\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"DRAFT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 · POST /events — status \"PUBLISED\" → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"category\": \"sport\",\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"PUBLISED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 · PATCH /events/7 — DRAFT → PUBLISHED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "7"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PUBLISHED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 · PATCH /events/7 — status \"draft\" → 400",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "7"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"draft\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

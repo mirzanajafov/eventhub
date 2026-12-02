@@ -1,4 +1,4 @@
--- EventHub · events cədvəli (Dərs 8)
+-- EventHub · events cədvəli (Dərs 8; status — Dərs 11)
 -- Hər işə salanda cədvəl sıfırdan yaranır — içindəki data silinir.
 DROP TABLE IF EXISTS events;
 
@@ -9,5 +9,7 @@ CREATE TABLE events (
   category  text,
   price     numeric(10,2) NOT NULL,
   capacity  integer       NOT NULL,
-  starts_at timestamptz   NOT NULL
+  starts_at timestamptz   NOT NULL,
+  status    text          NOT NULL DEFAULT 'PUBLISHED'
+            CHECK (status IN ('DRAFT', 'PUBLISHED', 'CANCELLED'))
 );

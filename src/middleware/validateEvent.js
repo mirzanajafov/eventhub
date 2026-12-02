@@ -1,7 +1,8 @@
 const CATEGORIES = ["tech", "music", "sport", "food"];
+const STATUSES = ["DRAFT", "PUBLISHED", "CANCELLED"];
 
 export function validateEvent(req, res, next) {
-  const { title, city, category, price, capacity, startsAt } = req.body;
+  const { title, city, category, price, capacity, startsAt, status } = req.body;
   const errors = [];
 
   if (typeof title !== "string" || title.trim() === "") {
@@ -26,6 +27,10 @@ export function validateEvent(req, res, next) {
 
   if (category !== undefined && !CATEGORIES.includes(category)) {
     errors.push(`category must be one of: ${CATEGORIES.join(", ")}`);
+  }
+
+  if (status !== undefined && !STATUSES.includes(status)) {
+    errors.push(`status must be one of: ${STATUSES.join(", ")}`);
   }
 
   if (errors.length > 0) {
