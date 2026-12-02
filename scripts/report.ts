@@ -1,4 +1,4 @@
-import type { Event } from "../src/types/event.js";
+import type { Event, EventStatus } from "../src/types/event.js";
 
 const API_URL = "http://localhost:3000/events";
 
@@ -29,6 +29,10 @@ function formatEvent(event: Event): string {
 
 function freeEvents(events: Event[]): Event[] {
   return events.filter((event) => event.price === 0);
+}
+
+function eventsWithStatus(events: Event[], status: EventStatus): Event[] {
+  return events.filter((event) => event.status === status);
 }
 
 function eventsInCity(events: Event[], city: string): Event[] {
@@ -68,3 +72,9 @@ console.log(`Baku: ${baku.length} events, capacity ${totalCapacity(baku)}`);
 console.log(`tech: ${eventsInCategory(events, "tech").length} events`);
 console.log(`Average price: ${averagePrice(events).toFixed(2)} AZN`);
 console.log(`Gabala average price: ${averagePrice(eventsInCity(events, "Gabala")).toFixed(2)} AZN`);
+
+const STATUSES: EventStatus[] = ["DRAFT", "PUBLISHED", "CANCELLED"];
+console.log("");
+for (const status of STATUSES) {
+  console.log(`${status}: ${eventsWithStatus(events, status).length}`);
+}
