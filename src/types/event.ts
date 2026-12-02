@@ -15,3 +15,14 @@ export interface Event {
   startsAt: string;
   status: EventStatus;
 }
+
+// POST /events body-si: id-ni DB verir, category və status göndərilməyə bilər.
+export interface CreateEventInput {
+  title: string;
+  city: string;
+  category?: Category;
+  price: number;
+  capacity: number;
+  startsAt: string;
+  status?: EventStatus;
+}
