@@ -1,9 +1,13 @@
-import { getEvent, updateEvent } from "./eventsApi.js";
+import { listEvents, updateEvent } from "./eventsApi.js";
+import { Repository } from "./repository.js";
 
-const ID = 7;
-const event = await getEvent(ID);
+const ID = Number(process.argv[2] ?? 7);
+const repo = new Repository(await listEvents());
+const event = repo.findById(ID);
 
-if (event.status === "PUBLISHED") {
+if (event === null) {
+  console.log(`Event #${ID} not found`);
+} else if (event.status === "PUBLISHED") {
   console.log(`#${event.id} ${event.title} is already published`);
 } else {
   const updated = await updateEvent(ID, { status: "PUBLISHED" });
