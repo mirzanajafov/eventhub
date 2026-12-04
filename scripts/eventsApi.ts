@@ -1,26 +1,30 @@
 import type { CreateEventInput, Event, UpdateEventInput } from "../src/types/event.js";
 
 const BASE_URL = "http://localhost:3000/events";
+const API_URL = "http://localhost:3000";
 
-export async function listEvents(): Promise<Event[]> {
-  const res = await fetch(BASE_URL);
-  const events: Event[] = await res.json();
-  return events;
-}
-
-export async function createEvent(input: CreateEventInput): Promise<Event> {
-  const res = await fetch(BASE_URL, {
-    method: "POST",
+// Bütün request-lər buradan keçir. T — cavabın tipi: onu çağıran deyir.
+async function request<T>(method: string, path: string, body?: object): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(input),
+    body: JSON.stringify(body),
   });
 
   if (!res.ok) {
-    throw new Error(`POST /events → ${res.status}: ${await res.text()}`);
+    throw new Error(`${method} ${path} → ${res.status}: ${await res.text()}`);
   }
 
-  const event: Event = await res.json();
-  return event;
+  const data: T = await res.json();
+  return data;
+}
+
+export async function listEvents(): Promise<Event[]> {
+  return request<Event[]>("GET", "/events");
+}
+
+export async function createEvent(input: CreateEventInput): Promise<Event> {
+  return request<Event>("POST", "/events", input);
 }
 
 export async function updateEvent(id: number, changes: UpdateEventInput): Promise<Event> {
