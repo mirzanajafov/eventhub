@@ -15,24 +15,24 @@ Dərsə başlamazdan əvvəl öz işinizi commit edin, sonra yeni dərsin başla
 
 ```bash
 git fetch origin
-git switch -c ders-11 origin/ders-11-start
+git switch -c ders-12 origin/ders-12-start
 npm install
 ```
 
 Köhnə işiniz öz branch-ında qalır, toqquşma olmur. İki dərs arasında nə dəyişdiyini görmək üçün:
 
 ```bash
-git diff origin/ders-10-end origin/ders-11-end
+git diff origin/ders-11-end origin/ders-12-end
 ```
 
 ## Həllər harada?
 
 Ayrıca `solutions` qovluğu yoxdur — həll Git tarixçəsinin özüdür. Hər tapşırıq bir commit-dir,
-məsələn «Dərs 11 · Tapşırıq 1: Category union, bonus status formatEvent-də».
+məsələn «Dərs 12 · Tapşırıq 1: updateEvent və getEvent request<T> ilə».
 
 - **Brauzerdə:** GitHub-da **Commits** → tapşırığın commit-i → yaşıl sətirlər əlavə olunan, qırmızılar silinən koddur
-- **Bütün dərsin fərqi:** `git diff origin/ders-11-start origin/ders-11-end`
-- **Bir faylı həlldən götürmək:** `git checkout origin/ders-11-end -- scripts/report.ts`
+- **Bütün dərsin fərqi:** `git diff origin/ders-12-start origin/ders-12-end`
+- **Bir faylı həlldən götürmək:** `git checkout origin/ders-12-end -- scripts/eventsApi.ts`
 
 Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders-NN-start` və `ders-NN-end` branch-larında kod yazmayın — öz branch-ınızı açın.
 
@@ -51,7 +51,9 @@ TypeScript (Dərs 10-dan) — server işləyərkən ikinci terminalda:
 npm run typecheck             # tsc --noEmit: tipləri yoxlayır, susursa — səhv yoxdur
 npm run report                # tsx scripts/report.ts: API-dən hesabat
 npx tsx scripts/create-event.ts   # Dərs 11: API-yə tipli POST
-npx tsx scripts/publish.ts        # Dərs 11: DRAFT → PUBLISHED (PATCH)
+npx tsx scripts/publish.ts        # Dərs 11: #7 DRAFT → PUBLISHED (PATCH)
+npx tsx scripts/publish.ts 99     # Dərs 12: id terminaldan; tapılmasa — «not found»
+npx tsx scripts/create-draft.ts   # Dərs 12: DRAFT tədbir yaradır
 ```
 
 Postman: Import → `postman/eventhub.postman_collection.json` → Replace.
