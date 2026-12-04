@@ -27,13 +27,5 @@ export interface CreateEventInput {
   status?: EventStatus;
 }
 
-// PATCH /events/:id body-si: hər sahə göndərilməyə bilər.
-export interface UpdateEventInput {
-  title?: string;
-  city?: string;
-  category?: Category;
-  price?: number;
-  capacity?: number;
-  startsAt?: string;
-  status?: EventStatus;
-}
+// PATCH /events/:id body-si: CreateEventInput-un hər sahəsi, amma hamısı optional.
+export type UpdateEventInput = Partial<CreateEventInput>;
