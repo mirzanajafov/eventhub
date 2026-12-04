@@ -26,6 +26,10 @@ export async function createEvent(input: CreateEventInput): Promise<Event> {
   return request<Event>("POST", "/events", input);
 }
 
+export async function createDraft(input: Omit<CreateEventInput, "status">): Promise<Event> {
+  return createEvent({ ...input, status: "DRAFT" });
+}
+
 export async function updateEvent(id: number, changes: UpdateEventInput): Promise<Event> {
   return request<Event>("PATCH", `/events/${id}`, changes);
 }
