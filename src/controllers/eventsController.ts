@@ -48,7 +48,7 @@ export async function getEvent(req: Request, res: Response): Promise<void> {
   res.json(event);
 }
 
-export async function createEvent(req, res) {
+export async function createEvent(req: Request, res: Response): Promise<void> {
   const { title, city, category, price, capacity, startsAt, status = "PUBLISHED" } = req.body;
 
   const result = await pool.query(
@@ -61,18 +61,20 @@ export async function createEvent(req, res) {
   res.status(201).json(result.rows[0]);
 }
 
-export async function updateEvent(req, res) {
+export async function updateEvent(req: Request, res: Response): Promise<void> {
   const id = Number(req.params.id);
 
   if (Number.isNaN(id)) {
-    return res.status(400).json({ error: "id must be a number" });
+    res.status(400).json({ error: "id must be a number" });
+    return;
   }
 
   const found = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
   const old = found.rows[0];
 
   if (!old) {
-    return res.status(404).json({ error: "Event not found" });
+    res.status(404).json({ error: "Event not found" });
+    return;
   }
 
   const event = { ...old, ...req.body };
@@ -88,17 +90,19 @@ export async function updateEvent(req, res) {
   res.json(result.rows[0]);
 }
 
-export async function deleteEvent(req, res) {
+export async function deleteEvent(req: Request, res: Response): Promise<void> {
   const id = Number(req.params.id);
 
   if (Number.isNaN(id)) {
-    return res.status(400).json({ error: "id must be a number" });
+    res.status(400).json({ error: "id must be a number" });
+    return;
   }
 
   const result = await pool.query("DELETE FROM events WHERE id = $1", [id]);
 
   if (result.rowCount === 0) {
-    return res.status(404).json({ error: "Event not found" });
+    res.status(404).json({ error: "Event not found" });
+    return;
   }
 
   res.status(204).end();
