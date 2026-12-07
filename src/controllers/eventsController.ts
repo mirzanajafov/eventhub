@@ -1,8 +1,9 @@
+import type { Request, Response } from "express";
 import { pool } from "../db/pool.js";
 
 const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt", status`;
 
-export async function listEvents(req, res) {
+export async function listEvents(req: Request, res: Response): Promise<void> {
   const { city, category, maxPrice } = req.query;
   const conditions = [];
   const params = [];
@@ -28,18 +29,20 @@ export async function listEvents(req, res) {
   res.json(result.rows);
 }
 
-export async function getEvent(req, res) {
+export async function getEvent(req: Request, res: Response): Promise<void> {
   const id = Number(req.params.id);
 
   if (Number.isNaN(id)) {
-    return res.status(400).json({ error: "id must be a number" });
+    res.status(400).json({ error: "id must be a number" });
+    return;
   }
 
   const result = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
   const event = result.rows[0];
 
   if (!event) {
-    return res.status(404).json({ error: "Event not found" });
+    res.status(404).json({ error: "Event not found" });
+    return;
   }
 
   res.json(event);
