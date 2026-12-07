@@ -1,7 +1,9 @@
+import type { NextFunction, Request, Response } from "express";
+
 const CATEGORIES = ["tech", "music", "sport", "food"];
 const STATUSES = ["DRAFT", "PUBLISHED", "CANCELLED"];
 
-export function validateEvent(req, res, next) {
+export function validateEvent(req: Request, res: Response, next: NextFunction): void {
   const { title, city, category, price, capacity, startsAt, status } = req.body;
   const errors = [];
 
@@ -34,7 +36,8 @@ export function validateEvent(req, res, next) {
   }
 
   if (errors.length > 0) {
-    return res.status(400).json({ error: "Validation failed", details: errors });
+    res.status(400).json({ error: "Validation failed", details: errors });
+    return;
   }
 
   next();
