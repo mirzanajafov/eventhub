@@ -2,7 +2,9 @@
 
 Node.js backend kursunun dərs layihəsi — tədbir və bilet platforması. Hər dərs bu repo-nu bir addım irəli aparır.
 
-Stack: Node.js 24 · Express 5 · PostgreSQL 18 (Docker Compose) · `pg` · TypeScript 7 (`tsc`, `tsx`) · Postman.
+Stack: Node.js 24 · Express 5 · TypeScript 7 (`tsc`, `tsx`) · PostgreSQL 18 (Docker Compose) · `pg` · Postman.
+
+Dərs 13-dən bütün server kodu TypeScript-dədir (`src/**/*.ts`).
 
 ## Hər dərsin əvvəlində
 
@@ -42,13 +44,22 @@ Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders
 docker compose up -d --wait   # Postgres
 npm run db:reset              # cədvəl + 7 tədbir
 cp .env.example .env          # Dərs 9-dan
-npm run dev
+npm run dev                   # tsx watch: dəyişəndə restart, tip yoxlamır
 ```
 
-TypeScript (Dərs 10-dan) — server işləyərkən ikinci terminalda:
+Production kimi (Dərs 13-dən):
 
 ```bash
-npm run typecheck             # tsc --noEmit: tipləri yoxlayır, susursa — səhv yoxdur
+npm run build && npm start    # tsc → dist/*.js, sonra node dist/app.js
+```
+
+`dist/` Git-ə getmir — hər `npm run build` onu yenidən yaradır.
+
+Yoxlama və skriptlər — server işləyərkən ikinci terminalda:
+
+```bash
+npm run typecheck             # tsc --noEmit: src və scripts; susursa — səhv yoxdur
+node check-crud.mjs           # Dərs 9: CRUD yoxlaması, 6 PASS
 npm run report                # tsx scripts/report.ts: API-dən hesabat
 npx tsx scripts/create-event.ts   # Dərs 11: API-yə tipli POST
 npx tsx scripts/publish.ts        # Dərs 11: #7 DRAFT → PUBLISHED (PATCH)
