@@ -1,6 +1,10 @@
-export function errorHandler(err, req, res, next) {
+import type { NextFunction, Request, Response } from "express";
+
+// err — express.json()-un xətası (type: "entity.parse.failed") və ya istənilən başqa xəta.
+export function errorHandler(err: { type?: string }, req: Request, res: Response, next: NextFunction): void {
   if (err.type === "entity.parse.failed") {
-    return res.status(400).json({ error: "Invalid JSON body" });
+    res.status(400).json({ error: "Invalid JSON body" });
+    return;
   }
 
   console.error(err);
