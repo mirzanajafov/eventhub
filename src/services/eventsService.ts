@@ -1,5 +1,5 @@
 import * as eventsRepository from "../repositories/eventsRepository.js";
-import type { CreateEventInput, Event, EventFilters } from "../types/event.js";
+import type { CreateEventInput, Event, EventFilters, UpdateEventInput } from "../types/event.js";
 
 // Service — qaydalar. req, res bilmir, SQL yazmır: data üçün repository-yə gedir.
 export async function listEvents(filters: EventFilters): Promise<Event[]> {
@@ -16,6 +16,16 @@ export async function createEvent(input: CreateEventInput): Promise<Event> {
     category: input.category ?? null,
     status: input.status ?? "PUBLISHED",
   });
+}
+
+export async function updateEvent(id: number, changes: UpdateEventInput): Promise<Event | null> {
+  const old = await eventsRepository.findById(id);
+
+  if (old === null) {
+    return null;
+  }
+
+  return eventsRepository.update(id, { ...old, ...changes });
 }
 
 export async function deleteEvent(id: number): Promise<boolean> {

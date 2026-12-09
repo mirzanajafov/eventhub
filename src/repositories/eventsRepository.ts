@@ -49,6 +49,17 @@ export async function insert(event: Omit<Event, "id">): Promise<Event> {
   return result.rows[0];
 }
 
+export async function update(id: number, event: Omit<Event, "id">): Promise<Event> {
+  const result = await pool.query(
+    `UPDATE events
+     SET title = $1, city = $2, category = $3, price = $4, capacity = $5, starts_at = $6, status = $7
+     WHERE id = $8
+     RETURNING ${COLUMNS}`,
+    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status, id]
+  );
+  return result.rows[0];
+}
+
 export async function remove(id: number): Promise<boolean> {
   const result = await pool.query("DELETE FROM events WHERE id = $1", [id]);
   return result.rowCount === 1;

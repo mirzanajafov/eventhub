@@ -1,8 +1,5 @@
 import type { Request, Response } from "express";
-import { pool } from "../db/pool.js";
 import * as eventsService from "../services/eventsService.js";
-
-const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt", status`;
 
 export async function listEvents(req: Request, res: Response): Promise<void> {
   const events = await eventsService.listEvents(req.query);
@@ -40,25 +37,14 @@ export async function updateEvent(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const found = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
-  const old = found.rows[0];
+  const event = await eventsService.updateEvent(id, req.body);
 
-  if (!old) {
+  if (event === null) {
     res.status(404).json({ error: "Event not found" });
     return;
   }
 
-  const event = { ...old, ...req.body };
-
-  const result = await pool.query(
-    `UPDATE events
-     SET title = $1, city = $2, category = $3, price = $4, capacity = $5, starts_at = $6, status = $7
-     WHERE id = $8
-     RETURNING ${COLUMNS}`,
-    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status, id]
-  );
-
-  res.json(result.rows[0]);
+  res.json(event);
 }
 
 export async function deleteEvent(req: Request, res: Response): Promise<void> {
