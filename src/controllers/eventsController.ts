@@ -1,32 +1,12 @@
 import type { Request, Response } from "express";
 import { pool } from "../db/pool.js";
+import * as eventsService from "../services/eventsService.js";
 
 const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt", status`;
 
 export async function listEvents(req: Request, res: Response): Promise<void> {
-  const { city, category, maxPrice } = req.query;
-  const conditions = [];
-  const params = [];
-
-  if (city) {
-    params.push(city);
-    conditions.push(`lower(city) = lower($${params.length})`);
-  }
-
-  if (category) {
-    params.push(category);
-    conditions.push(`category = $${params.length}`);
-  }
-
-  if (maxPrice) {
-    params.push(maxPrice);
-    conditions.push(`price <= $${params.length}`);
-  }
-
-  const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
-  const sql = `SELECT ${COLUMNS} FROM events ${where} ORDER BY id`;
-  const result = await pool.query(sql, params);
-  res.json(result.rows);
+  const events = await eventsService.listEvents(req.query);
+  res.json(events);
 }
 
 export async function getEvent(req: Request, res: Response): Promise<void> {
@@ -37,10 +17,9 @@ export async function getEvent(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const result = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
-  const event = result.rows[0];
+  const event = await eventsService.getEvent(id);
 
-  if (!event) {
+  if (event === null) {
     res.status(404).json({ error: "Event not found" });
     return;
   }
