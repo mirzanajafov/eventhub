@@ -6,6 +6,21 @@ Stack: Node.js 24 · Express 5 · TypeScript 7 (`tsc`, `tsx`) · PostgreSQL 18 (
 
 Dərs 13-dən bütün server kodu TypeScript-dədir (`src/**/*.ts`).
 
+## Qatlar (Dərs 14)
+
+Request yuxarıdan aşağı keçir, hər qat yalnız özündən aşağıdakını çağırır:
+
+| Qat | Fayl | İşi |
+|---|---|---|
+| routes | `src/routes/eventsRouter.ts` | URL + method → middleware və controller |
+| controllers | `src/controllers/eventsController.ts` | HTTP: `req`-dən oxuyur, status və JSON qaytarır |
+| services | `src/services/eventsService.ts` | Qaydalar: default `status`, PATCH-in merge-i |
+| repositories | `src/repositories/eventsRepository.ts` | Yalnız SQL (`pg`) |
+
+Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevirir.
+
+`req.user` hələlik saxtadır: `x-user-id` header-indən (`src/middleware/fakeUser.ts`), tipi `src/types/express.d.ts`-dədir. `GET /me` header ilə `{"id":3}`, header-siz 401 qaytarır. Dərs 22-də JWT gələcək.
+
 ## Hər dərsin əvvəlində
 
 Hər dərsin iki branch-ı var:
