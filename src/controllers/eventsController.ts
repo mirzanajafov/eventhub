@@ -28,16 +28,8 @@ export async function getEvent(req: Request, res: Response): Promise<void> {
 }
 
 export async function createEvent(req: Request, res: Response): Promise<void> {
-  const { title, city, category, price, capacity, startsAt, status = "PUBLISHED" } = req.body;
-
-  const result = await pool.query(
-    `INSERT INTO events (title, city, category, price, capacity, starts_at, status)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
-     RETURNING ${COLUMNS}`,
-    [title, city, category, price, capacity, startsAt, status]
-  );
-
-  res.status(201).json(result.rows[0]);
+  const event = await eventsService.createEvent(req.body);
+  res.status(201).json(event);
 }
 
 export async function updateEvent(req: Request, res: Response): Promise<void> {
@@ -77,9 +69,9 @@ export async function deleteEvent(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const result = await pool.query("DELETE FROM events WHERE id = $1", [id]);
+  const deleted = await eventsService.deleteEvent(id);
 
-  if (result.rowCount === 0) {
+  if (!deleted) {
     res.status(404).json({ error: "Event not found" });
     return;
   }

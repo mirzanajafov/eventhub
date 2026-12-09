@@ -30,9 +30,10 @@ export interface CreateEventInput {
 // PATCH /events/:id body-si: CreateEventInput-un hər sahəsi, amma hamısı optional.
 export type UpdateEventInput = Partial<CreateEventInput>;
 
-// GET /events?city=&category=&maxPrice= — query-dən gələn filtrlər: hamısı mətn, hamısı optional.
+// GET /events?city=&category=&maxPrice=&status= — query-dən gələn filtrlər: hamısı mətn, hamısı optional.
 export interface EventFilters {
   city?: string;
   category?: string;
   maxPrice?: string;
+  status?: string;
 }

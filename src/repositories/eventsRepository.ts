@@ -23,6 +23,11 @@ export async function findAll(filters: EventFilters): Promise<Event[]> {
     conditions.push(`price <= $${params.length}`);
   }
 
+  if (filters.status) {
+    params.push(filters.status);
+    conditions.push(`status = $${params.length}`);
+  }
+
   const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
   const sql = `SELECT ${COLUMNS} FROM events ${where} ORDER BY id`;
   const result = await pool.query(sql, params);
@@ -32,4 +37,19 @@ export async function findAll(filters: EventFilters): Promise<Event[]> {
 export async function findById(id: number): Promise<Event | null> {
   const result = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
   return result.rows[0] ?? null;
+}
+
+export async function insert(event: Omit<Event, "id">): Promise<Event> {
+  const result = await pool.query(
+    `INSERT INTO events (title, city, category, price, capacity, starts_at, status)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     RETURNING ${COLUMNS}`,
+    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status]
+  );
+  return result.rows[0];
+}
+
+export async function remove(id: number): Promise<boolean> {
+  const result = await pool.query("DELETE FROM events WHERE id = $1", [id]);
+  return result.rowCount === 1;
 }
