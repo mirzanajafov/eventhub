@@ -1,0 +1,1 @@
+-- Dərs 15 — JOIN query-ləri. Bu faylı dərsdə yazırıq: VS Code-da yazırıq, psql-ə köçürüb işlədirik.

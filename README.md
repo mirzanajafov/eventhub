@@ -32,24 +32,24 @@ Dərsə başlamazdan əvvəl öz işinizi commit edin, sonra yeni dərsin başla
 
 ```bash
 git fetch origin
-git switch -c ders-14 origin/ders-14-start
+git switch -c ders-15 origin/ders-15-start
 npm install
 ```
 
 Köhnə işiniz öz branch-ında qalır, toqquşma olmur. İki dərs arasında nə dəyişdiyini görmək üçün:
 
 ```bash
-git diff origin/ders-13-end origin/ders-14-end
+git diff origin/ders-14-end origin/ders-15-end
 ```
 
 ## Həllər harada?
 
 Ayrıca `solutions` qovluğu yoxdur — həll Git tarixçəsinin özüdür. Hər tapşırıq bir commit-dir,
-məsələn «Dərs 14 · Tapşırıq 1: createEvent və deleteEvent — qatlarda».
+məsələn «Dərs 15 · Tapşırıq 1: JOIN + WHERE — Baku və Tukazban, bonus DRAFT».
 
 - **Brauzerdə:** GitHub-da **Commits** → tapşırığın commit-i → yaşıl sətirlər əlavə olunan, qırmızılar silinən koddur
-- **Bütün dərsin fərqi:** `git diff origin/ders-14-start origin/ders-14-end`
-- **Bir faylı həlldən götürmək:** `git checkout origin/ders-14-end -- src/services/eventsService.ts`
+- **Bütün dərsin fərqi:** `git diff origin/ders-15-start origin/ders-15-end`
+- **Bir faylı həlldən götürmək:** `git checkout origin/ders-15-end -- db/joins.sql`
 
 Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders-NN-start` və `ders-NN-end` branch-larında kod yazmayın — öz branch-ınızı açın.
 

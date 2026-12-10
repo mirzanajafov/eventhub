@@ -138,7 +138,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\"\n}",
+              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -231,7 +231,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Night Run\",\n  \"city\": \"Baku\",\n  \"price\": -5,\n  \"capacity\": 2.5\n}",
+              "raw": "{\n  \"title\": \"Night Run\",\n  \"city\": \"Baku\",\n  \"price\": -5,\n  \"capacity\": 2.5,\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -262,7 +262,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Night Run\",\n  \"city\": \"Baku\",\n  \"price\": \"10\",\n  \"capacity\": \"50\"\n}",
+              "raw": "{\n  \"title\": \"Night Run\",\n  \"city\": \"Baku\",\n  \"price\": \"10\",\n  \"capacity\": \"50\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -293,7 +293,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Film Night\",\n  \"city\": \"Sheki\",\n  \"category\": \"cinema\",\n  \"price\": 3,\n  \"capacity\": 50\n}",
+              "raw": "{\n  \"title\": \"Film Night\",\n  \"city\": \"Sheki\",\n  \"category\": \"cinema\",\n  \"price\": 3,\n  \"capacity\": 50,\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -356,7 +356,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\"\n}",
+              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
               "options": {
                 "raw": {
                   "language": "text"
@@ -730,7 +730,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\"\n}",
+              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1036,7 +1036,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"startsAt\": \"2027-02-13T12:00:00.000Z\"\n}",
+              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"startsAt\": \"2027-02-13T12:00:00.000Z\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1200,7 +1200,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150\n}",
+              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1231,7 +1231,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"startsAt\": \"tomorrow\"\n}",
+              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"startsAt\": \"tomorrow\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1320,7 +1320,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"category\": \"sport\",\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"DRAFT\"\n}",
+              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"category\": \"sport\",\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"DRAFT\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1351,7 +1351,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"category\": \"sport\",\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"PUBLISED\"\n}",
+              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"category\": \"sport\",\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"PUBLISED\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1548,6 +1548,154 @@
               "path": [
                 "me"
               ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dərs 15 — users və organizerId",
+      "item": [
+        {
+          "name": "00 · GET /events/1 — organizerId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01 · POST /events — organizerId yoxdur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Sheki Pottery Workshop\",\n  \"city\": \"Sheki\",\n  \"price\": 10,\n  \"capacity\": 15,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 · POST /events — Sheki Crafts (organizerId 4)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Sheki Pottery Workshop\",\n  \"city\": \"Sheki\",\n  \"price\": 10,\n  \"capacity\": 15,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"organizerId\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 · Tapşırıq 2 — PATCH /events/2 organizerId \"3\"",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organizerId\": \"3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 · Bonus — POST organizerId 99",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ghost Workshop\",\n  \"city\": \"Sheki\",\n  \"price\": 10,\n  \"capacity\": 15,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"organizerId\": 99\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "response": []
