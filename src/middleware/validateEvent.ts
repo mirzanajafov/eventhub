@@ -4,7 +4,7 @@ const CATEGORIES = ["tech", "music", "sport", "food"];
 const STATUSES = ["DRAFT", "PUBLISHED", "CANCELLED"];
 
 export function validateEvent(req: Request, res: Response, next: NextFunction): void {
-  const { title, city, category, price, capacity, startsAt, status } = req.body;
+  const { title, city, category, price, capacity, startsAt, status, organizerId } = req.body;
   const errors = [];
 
   if (typeof title !== "string" || title.trim() === "") {
@@ -25,6 +25,10 @@ export function validateEvent(req: Request, res: Response, next: NextFunction): 
 
   if (typeof startsAt !== "string" || Number.isNaN(Date.parse(startsAt))) {
     errors.push("startsAt must be a valid date");
+  }
+
+  if (!Number.isInteger(organizerId) || organizerId < 1) {
+    errors.push("organizerId must be a positive integer");
   }
 
   if (category !== undefined && !CATEGORIES.includes(category)) {

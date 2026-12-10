@@ -13,6 +13,7 @@ const CONFIG = {
     price: 7.5,
     capacity: 40,
     startsAt: "2027-02-01T10:00:00.000Z",
+    organizerId: 2,
   },
   // PATCH üçün bir sahə — dəyəri validBody-dəkindən fərqli olsun
   patchBody: { price: 9 },

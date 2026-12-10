@@ -4,7 +4,7 @@ const CATEGORIES = ["tech", "music", "sport", "food"];
 const STATUSES = ["DRAFT", "PUBLISHED", "CANCELLED"];
 
 export function validateEventPatch(req: Request, res: Response, next: NextFunction): void {
-  const { title, city, category, price, capacity, status } = req.body;
+  const { title, city, category, price, capacity, status, organizerId } = req.body;
   const errors = [];
 
   if (Object.keys(req.body).length === 0) {
@@ -25,6 +25,10 @@ export function validateEventPatch(req: Request, res: Response, next: NextFuncti
 
   if (capacity !== undefined && (!Number.isInteger(capacity) || capacity < 1)) {
     errors.push("capacity must be a positive integer");
+  }
+
+  if (organizerId !== undefined && (!Number.isInteger(organizerId) || organizerId < 1)) {
+    errors.push("organizerId must be a positive integer");
   }
 
   if (category !== undefined && !CATEGORIES.includes(category)) {
