@@ -26,3 +26,18 @@ FROM events e
 INNER JOIN users u ON u.id = e.organizer_id
 WHERE e.status = 'DRAFT'
 ORDER BY e.id;
+
+-- 2. Təşkilatçılar və tədbirləri — tədbiri olmayan da görünür
+SELECT u.id, u.name, e.title
+FROM users u
+LEFT JOIN events e ON e.organizer_id = u.id
+WHERE u.role = 'ORGANIZER'
+ORDER BY u.id, e.id;
+
+-- 3. Təşkilatçılar tədbir sayı ilə
+SELECT u.id, u.name, COUNT(e.id) AS event_count
+FROM users u
+LEFT JOIN events e ON e.organizer_id = u.id
+WHERE u.role = 'ORGANIZER'
+GROUP BY u.id, u.name
+ORDER BY u.id;
