@@ -7,6 +7,7 @@ const event = await createDraft({
   price: 8,
   capacity: 20,
   startsAt: "2027-02-13T08:00:00.000Z",
+  organizerId: 1,
 });
 
 console.log(`Draft #${event.id} ${event.title} · ${event.status}`);

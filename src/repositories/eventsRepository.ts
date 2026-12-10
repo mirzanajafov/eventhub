@@ -2,7 +2,7 @@ import { pool } from "../db/pool.js";
 import type { Event, EventFilters } from "../types/event.js";
 
 // Repository — yalnız SQL. req, res, status kodu bilmir.
-const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt", status`;
+const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt", status, organizer_id AS "organizerId"`;
 
 export async function findAll(filters: EventFilters): Promise<Event[]> {
   const conditions = [];
@@ -41,10 +41,10 @@ export async function findById(id: number): Promise<Event | null> {
 
 export async function insert(event: Omit<Event, "id">): Promise<Event> {
   const result = await pool.query(
-    `INSERT INTO events (title, city, category, price, capacity, starts_at, status)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
+    `INSERT INTO events (title, city, category, price, capacity, starts_at, status, organizer_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
      RETURNING ${COLUMNS}`,
-    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status]
+    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status, event.organizerId]
   );
   return result.rows[0];
 }
@@ -52,10 +52,10 @@ export async function insert(event: Omit<Event, "id">): Promise<Event> {
 export async function update(id: number, event: Omit<Event, "id">): Promise<Event> {
   const result = await pool.query(
     `UPDATE events
-     SET title = $1, city = $2, category = $3, price = $4, capacity = $5, starts_at = $6, status = $7
-     WHERE id = $8
+     SET title = $1, city = $2, category = $3, price = $4, capacity = $5, starts_at = $6, status = $7, organizer_id = $8
+     WHERE id = $9
      RETURNING ${COLUMNS}`,
-    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status, id]
+    [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status, event.organizerId, id]
   );
   return result.rows[0];
 }

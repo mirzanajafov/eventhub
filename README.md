@@ -21,6 +21,20 @@ Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevi
 
 `req.user` hələlik saxtadır: `x-user-id` header-indən (`src/middleware/fakeUser.ts`), tipi `src/types/express.d.ts`-dədir. `GET /me` header ilə `{"id":3}`, header-siz 401 qaytarır. Dərs 22-də JWT gələcək.
 
+## Cədvəllər (Dərs 15)
+
+İki cədvəl, bir relation: bir user-in (təşkilatçının) çox tədbiri ola bilər — **1:N**.
+
+| Cədvəl | Nə saxlayır |
+|---|---|
+| `users` | `id`, `name`, `email` (UNIQUE), `role`: `ATTENDEE` · `ORGANIZER` · `ADMIN` |
+| `events` | ... `organizer_id` → `users(id)` — **foreign key**, `NOT NULL` |
+
+- Olmayan user-ə tədbir yazmaq və tədbiri olan user-i silmək olmur — FK qoruyur
+- `db/schema.sql`-də sıra: yaratmaq — əvvəl `users`, silmək — əvvəl `events`
+- JOIN query-ləri: `db/joins.sql` (`npm run db:psql`-ə köçürüb işlət)
+- API-də tədbirin `organizerId`-si var; POST-da məcburidir (Dərs 22-də token-dən gələcək)
+
 ## Hər dərsin əvvəlində
 
 Hər dərsin iki branch-ı var:

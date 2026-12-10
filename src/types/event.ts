@@ -14,6 +14,7 @@ export interface Event {
   capacity: number;
   startsAt: string;
   status: EventStatus;
+  organizerId: number;
 }
 
 // POST /events body-si: id-ni DB verir, category və status göndərilməyə bilər.
@@ -25,6 +26,7 @@ export interface CreateEventInput {
   capacity: number;
   startsAt: string;
   status?: EventStatus;
+  organizerId: number;
 }
 
 // PATCH /events/:id body-si: CreateEventInput-un hər sahəsi, amma hamısı optional.
