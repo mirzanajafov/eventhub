@@ -1,8 +1,55 @@
 import { pool } from "../db/pool.js";
-import type { Event, EventFilters } from "../types/event.js";
+import type { Category, Event, EventFilters, EventStatus, EventWithOrganizer } from "../types/event.js";
 
 // Repository — yalnız SQL. req, res, status kodu bilmir.
-const COLUMNS = `id, title, city, category, price, capacity, starts_at AS "startsAt", status, organizer_id AS "organizerId"`;
+const COLUMNS = `id, title, city, category, price, capacity, starts_at, status, organizer_id`;
+
+// DB-dən gələn sətir: sütun adları SQL-dəki kimi (snake_case), dəyərlər — pg-nin verdiyi JS tipləri.
+// Bu tiplər repository-dən çıxmır: controller və service yalnız Event görür.
+interface EventRow {
+  id: number;
+  title: string;
+  city: string;
+  category: Category | null;
+  price: number; // numeric → number (pool.ts-dəki setTypeParser)
+  capacity: number;
+  starts_at: Date; // timestamptz → Date
+  status: EventStatus;
+  organizer_id: number;
+}
+
+// Sətir → API-nin forması. snake_case → camelCase yalnız burada olur.
+function toEvent(row: EventRow): Event {
+  return {
+    id: row.id,
+    title: row.title,
+    city: row.city,
+    category: row.category,
+    price: row.price,
+    capacity: row.capacity,
+    startsAt: row.starts_at.toISOString(),
+    status: row.status,
+    organizerId: row.organizer_id,
+  };
+}
+
+interface EventWithOrganizerRow extends EventRow {
+  organizer_name: string;
+}
+
+function toEventWithOrganizer(row: EventWithOrganizerRow): EventWithOrganizer {
+  return {
+    ...toEvent(row),
+    organizer: { id: row.organizer_id, name: row.organizer_name },
+  };
+}
+
+// Tədbir + təşkilatçının adı. Sonuna WHERE / ORDER BY əlavə olunur.
+const SELECT_WITH_ORGANIZER = `
+  SELECT e.id, e.title, e.city, e.category, e.price, e.capacity, e.starts_at, e.status, e.organizer_id,
+         u.name AS organizer_name
+  FROM events e
+  INNER JOIN users u ON u.id = e.organizer_id`;
 
 export async function findAll(filters: EventFilters): Promise<Event[]> {
   const conditions = [];
@@ -35,8 +82,25 @@ export async function findAll(filters: EventFilters): Promise<Event[]> {
 }
 
 export async function findById(id: number): Promise<Event | null> {
-  const result = await pool.query<Event>(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
-  return result.rows[0] ?? null;
+  const result = await pool.query<EventRow>(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
+  const row = result.rows[0];
+
+  if (row === undefined) {
+    return null;
+  }
+
+  return toEvent(row);
+}
+
+export async function findByIdWithOrganizer(id: number): Promise<EventWithOrganizer | null> {
+  const result = await pool.query<EventWithOrganizerRow>(`${SELECT_WITH_ORGANIZER} WHERE e.id = $1`, [id]);
+  const row = result.rows[0];
+
+  if (row === undefined) {
+    return null;
+  }
+
+  return toEventWithOrganizer(row);
 }
 
 export async function insert(event: Omit<Event, "id">): Promise<Event> {

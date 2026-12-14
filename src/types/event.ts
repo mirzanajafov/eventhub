@@ -17,6 +17,14 @@ export interface Event {
   organizerId: number;
 }
 
+// GET /events/:id cavabı: tədbir + təşkilatçının id-si və adı.
+export interface EventWithOrganizer extends Event {
+  organizer: {
+    id: number;
+    name: string;
+  };
+}
+
 // POST /events body-si: id-ni DB verir, category və status göndərilməyə bilər.
 export interface CreateEventInput {
   title: string;

@@ -35,6 +35,19 @@ Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevi
 - JOIN query-ləri: `db/joins.sql` (`npm run db:psql`-ə köçürüb işlət)
 - API-də tədbirin `organizerId`-si var; POST-da məcburidir (Dərs 22-də token-dən gələcək)
 
+## Tipli SQL (Dərs 16)
+
+`pool.query<T>()`-dakı `T` tsc üçün vəddir: pg sətri olduğu kimi qaytarır, heç nəyi yoxlamır.
+Ona görə repository-də iki forma var:
+
+| Tip | Harada | Sahələr |
+|---|---|---|
+| `EventRow` | yalnız `eventsRepository.ts` | DB-dəki kimi: `starts_at` (`Date`), `organizer_id` |
+| `Event` | API, service, controller | JSON-dakı kimi: `startsAt` (ISO mətn), `organizerId` |
+
+`toEvent(row)` birini o birinə çevirir — snake_case → camelCase yalnız orada olur.
+`GET /events/:id` və `GET /events` təşkilatçını da qaytarır (JOIN): `"organizer": { "id": 2, "name": "Baku Dev Community" }`.
+
 ## Hər dərsin əvvəlində
 
 Hər dərsin iki branch-ı var:
