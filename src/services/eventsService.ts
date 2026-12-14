@@ -2,7 +2,7 @@ import * as eventsRepository from "../repositories/eventsRepository.js";
 import type { CreateEventInput, Event, EventFilters, EventWithOrganizer, UpdateEventInput } from "../types/event.js";
 
 // Service — qaydalar. req, res bilmir, SQL yazmır: data üçün repository-yə gedir.
-export async function listEvents(filters: EventFilters): Promise<Event[]> {
+export async function listEvents(filters: EventFilters): Promise<EventWithOrganizer[]> {
   return eventsRepository.findAll(filters);
 }
 

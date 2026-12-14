@@ -51,34 +51,39 @@ const SELECT_WITH_ORGANIZER = `
   FROM events e
   INNER JOIN users u ON u.id = e.organizer_id`;
 
-export async function findAll(filters: EventFilters): Promise<Event[]> {
+export async function findAll(filters: EventFilters): Promise<EventWithOrganizer[]> {
   const conditions = [];
   const params = [];
 
   if (filters.city) {
     params.push(filters.city);
-    conditions.push(`lower(city) = lower($${params.length})`);
+    conditions.push(`lower(e.city) = lower($${params.length})`);
   }
 
   if (filters.category) {
     params.push(filters.category);
-    conditions.push(`category = $${params.length}`);
+    conditions.push(`e.category = $${params.length}`);
   }
 
   if (filters.maxPrice) {
     params.push(filters.maxPrice);
-    conditions.push(`price <= $${params.length}`);
+    conditions.push(`e.price <= $${params.length}`);
   }
 
   if (filters.status) {
     params.push(filters.status);
-    conditions.push(`status = $${params.length}`);
+    conditions.push(`e.status = $${params.length}`);
+  }
+
+  if (filters.organizer) {
+    params.push(filters.organizer);
+    conditions.push(`lower(u.name) = lower($${params.length})`);
   }
 
   const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
-  const sql = `SELECT ${COLUMNS} FROM events ${where} ORDER BY id`;
-  const result = await pool.query<EventRow>(sql, params);
-  return result.rows.map(toEvent);
+  const sql = `${SELECT_WITH_ORGANIZER} ${where} ORDER BY e.id`;
+  const result = await pool.query<EventWithOrganizerRow>(sql, params);
+  return result.rows.map(toEventWithOrganizer);
 }
 
 export async function findById(id: number): Promise<Event | null> {

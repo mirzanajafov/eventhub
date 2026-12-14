@@ -17,7 +17,7 @@ export interface Event {
   organizerId: number;
 }
 
-// GET /events/:id cavabı: tədbir + təşkilatçının id-si və adı.
+// GET /events və GET /events/:id cavabı: tədbir + təşkilatçının id-si və adı.
 export interface EventWithOrganizer extends Event {
   organizer: {
     id: number;
@@ -40,10 +40,11 @@ export interface CreateEventInput {
 // PATCH /events/:id body-si: CreateEventInput-un hər sahəsi, amma hamısı optional.
 export type UpdateEventInput = Partial<CreateEventInput>;
 
-// GET /events?city=&category=&maxPrice=&status= — query-dən gələn filtrlər: hamısı mətn, hamısı optional.
+// GET /events?city=&category=&maxPrice=&status=&organizer= — query-dən gələn filtrlər: hamısı mətn, hamısı optional.
 export interface EventFilters {
   city?: string;
   category?: string;
   maxPrice?: string;
   status?: string;
+  organizer?: string;
 }
