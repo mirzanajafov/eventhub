@@ -35,7 +35,7 @@ export async function findAll(filters: EventFilters): Promise<Event[]> {
 }
 
 export async function findById(id: number): Promise<Event | null> {
-  const result = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
+  const result = await pool.query<Event>(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
   return result.rows[0] ?? null;
 }
 
