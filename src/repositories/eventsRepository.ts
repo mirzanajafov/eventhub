@@ -77,8 +77,8 @@ export async function findAll(filters: EventFilters): Promise<Event[]> {
 
   const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
   const sql = `SELECT ${COLUMNS} FROM events ${where} ORDER BY id`;
-  const result = await pool.query(sql, params);
-  return result.rows;
+  const result = await pool.query<EventRow>(sql, params);
+  return result.rows.map(toEvent);
 }
 
 export async function findById(id: number): Promise<Event | null> {
@@ -104,24 +104,24 @@ export async function findByIdWithOrganizer(id: number): Promise<EventWithOrgani
 }
 
 export async function insert(event: Omit<Event, "id">): Promise<Event> {
-  const result = await pool.query(
+  const result = await pool.query<EventRow>(
     `INSERT INTO events (title, city, category, price, capacity, starts_at, status, organizer_id)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
      RETURNING ${COLUMNS}`,
     [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status, event.organizerId]
   );
-  return result.rows[0];
+  return toEvent(result.rows[0]);
 }
 
 export async function update(id: number, event: Omit<Event, "id">): Promise<Event> {
-  const result = await pool.query(
+  const result = await pool.query<EventRow>(
     `UPDATE events
      SET title = $1, city = $2, category = $3, price = $4, capacity = $5, starts_at = $6, status = $7, organizer_id = $8
      WHERE id = $9
      RETURNING ${COLUMNS}`,
     [event.title, event.city, event.category, event.price, event.capacity, event.startsAt, event.status, event.organizerId, id]
   );
-  return result.rows[0];
+  return toEvent(result.rows[0]);
 }
 
 export async function remove(id: number): Promise<boolean> {
