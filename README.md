@@ -21,18 +21,30 @@ Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevi
 
 `req.user` hələlik saxtadır: `x-user-id` header-indən (`src/middleware/fakeUser.ts`), tipi `src/types/express.d.ts`-dədir. `GET /me` header ilə `{"id":3}`, header-siz 401 qaytarır. Dərs 22-də JWT gələcək.
 
-## Cədvəllər (Dərs 15)
-
-İki cədvəl, bir relation: bir user-in (təşkilatçının) çox tədbiri ola bilər — **1:N**.
+## Cədvəllər (Dərs 15, 17)
 
 | Cədvəl | Nə saxlayır |
 |---|---|
 | `users` | `id`, `name`, `email` (UNIQUE), `role`: `ATTENDEE` · `ORGANIZER` · `ADMIN` |
-| `events` | ... `organizer_id` → `users(id)` — **foreign key**, `NOT NULL` |
+| `events` | ... `organizer_id` → `users(id)` — **1:N**, bir təşkilatçının çox tədbiri |
+| `categories` | `id`, `name` (UNIQUE) |
+| `event_categories` | `event_id`, `category_id` — **M:N**, junction table; PK — iki sütun birlikdə |
+| `orders` | `user_id`, `event_id`, `quantity`, `total_price`, `created_at` |
 
-- Olmayan user-ə tədbir yazmaq və tədbiri olan user-i silmək olmur — FK qoruyur
-- `db/schema.sql`-də sıra: yaratmaq — əvvəl `users`, silmək — əvvəl `events`
-- JOIN query-ləri: `db/joins.sql` (`npm run db:psql`-ə köçürüb işlət)
+- Olmayan user-ə tədbir yazmaq və tədbiri olan user-i silmək olmur — FK qoruyur. Kateqoriyası və ya sifarişi olan tədbir də silinmir (Dərs 29)
+- `db/schema.sql`-də sıra: yaratmaq — əvvəl istinad olunan, silmək — əvvəl istinad edən
+- Query-lər: `db/joins.sql` (Dərs 15), `db/reports.sql` (Dərs 17) — `npm run db:psql`-ə köçürüb işlət
+- `events.category` sütunu hələlik qalır, API onu işlədir. Dərs 20-də kateqoriyalar API-yə `event_categories`-dən gələcək
+
+## Hesabat (Dərs 17)
+
+`GET /organizers/:id/stats` — təşkilatçının tədbir, sifariş, bilet sayı və gəliri:
+
+```json
+{ "organizer": { "id": 2, "name": "Baku Dev Community" }, "eventCount": 3, "orderCount": 4, "ticketsSold": 6, "revenue": 15 }
+```
+
+JOIN sətirləri çoxaldır: iki sifarişi olan tədbir nəticədə iki sətirdir. Ona görə tədbirlər `COUNT(DISTINCT e.id)` ilə sayılır.
 - API-də tədbirin `organizerId`-si var; POST-da məcburidir (Dərs 22-də token-dən gələcək)
 
 ## Tipli SQL (Dərs 16)
