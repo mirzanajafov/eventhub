@@ -1813,6 +1813,110 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Dərs 17 — M:N və stats",
+      "item": [
+        {
+          "name": "00 · GET /events?category=food",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events?category=food",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "food"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01 · GET /organizers/2/stats — Baku Dev Community",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizers/2/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizers",
+                "2",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 · GET /organizers/4/stats — Sheki Crafts, tədbiri yoxdur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizers/4/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizers",
+                "4",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 · GET /organizers/6/stats — Mamed təşkilatçı deyil → 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizers/6/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizers",
+                "6",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 · GET /organizers/abc/stats — 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizers/abc/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizers",
+                "abc",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

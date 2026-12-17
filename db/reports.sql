@@ -1,0 +1,1 @@
+-- Dərs 17 — kateqoriya və satış hesabatları. VS Code-da yazırıq, psql-ə köçürüb işlədirik (npm run db:psql).

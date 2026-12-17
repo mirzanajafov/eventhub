@@ -37,7 +37,7 @@ Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevi
 
 ## Tipli SQL (Dərs 16)
 
-`pool.query<T>()`-dakı `T` tsc üçün vəddir: pg sətri olduğu kimi qaytarır, heç nəyi yoxlamır.
+`pool.query<T>()`-dakı `T` type assertion-dur: tsc ona inanır, pg isə sətri olduğu kimi qaytarır və heç nəyi yoxlamır.
 Ona görə repository-də iki forma var:
 
 | Tip | Harada | Sahələr |
@@ -59,24 +59,24 @@ Dərsə başlamazdan əvvəl öz işinizi commit edin, sonra yeni dərsin başla
 
 ```bash
 git fetch origin
-git switch -c ders-16 origin/ders-16-start
+git switch -c ders-17 origin/ders-17-start
 npm install
 ```
 
 Köhnə işiniz öz branch-ında qalır, toqquşma olmur. İki dərs arasında nə dəyişdiyini görmək üçün:
 
 ```bash
-git diff origin/ders-15-end origin/ders-16-end
+git diff origin/ders-16-end origin/ders-17-end
 ```
 
 ## Həllər harada?
 
 Ayrıca `solutions` qovluğu yoxdur — həll Git tarixçəsinin özüdür. Hər tapşırıq bir commit-dir,
-məsələn «Dərs 16 · Tapşırıq 1: findAll, insert, update — EventRow və toEvent».
+məsələn «Dərs 17 · Tapşırıq 2: GET /organizers/:id/stats — service, controller, router».
 
 - **Brauzerdə:** GitHub-da **Commits** → tapşırığın commit-i → yaşıl sətirlər əlavə olunan, qırmızılar silinən koddur
-- **Bütün dərsin fərqi:** `git diff origin/ders-16-start origin/ders-16-end`
-- **Bir faylı həlldən götürmək:** `git checkout origin/ders-16-end -- src/repositories/eventsRepository.ts`
+- **Bütün dərsin fərqi:** `git diff origin/ders-17-start origin/ders-17-end`
+- **Bir faylı həlldən götürmək:** `git checkout origin/ders-17-end -- db/reports.sql`
 
 Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders-NN-start` və `ders-NN-end` branch-larında kod yazmayın — öz branch-ınızı açın.
 
