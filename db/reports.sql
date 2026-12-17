@@ -48,3 +48,16 @@ INNER JOIN orders o ON o.event_id = e.id
 GROUP BY e.id, e.title
 HAVING SUM(o.quantity) >= 3
 ORDER BY tickets_sold DESC, e.id;
+
+-- 4. Təşkilatçılar üzrə hesabat — tədbir hər sifariş üçün təkrarlanır, ona görə COUNT(DISTINCT e.id)
+SELECT u.id, u.name,
+       COUNT(DISTINCT e.id) AS event_count,
+       COUNT(o.id) AS order_count,
+       COALESCE(SUM(o.quantity), 0) AS tickets_sold,
+       COALESCE(SUM(o.total_price), 0) AS revenue
+FROM users u
+LEFT JOIN events e ON e.organizer_id = u.id
+LEFT JOIN orders o ON o.event_id = e.id
+WHERE u.role = 'ORGANIZER'
+GROUP BY u.id, u.name
+ORDER BY u.id;
