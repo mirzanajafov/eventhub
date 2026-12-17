@@ -30,3 +30,21 @@ INNER JOIN categories c ON c.id = ec.category_id
 INNER JOIN users u ON u.id = e.organizer_id
 WHERE e.city = 'Ganja'
 ORDER BY e.id, c.name;
+
+-- 2. Tədbirlər üzrə satış — sifarişi olmayan tədbir 0 ilə qalır
+SELECT e.id, e.title,
+       COUNT(o.id) AS order_count,
+       COALESCE(SUM(o.quantity), 0) AS tickets_sold,
+       COALESCE(SUM(o.total_price), 0) AS revenue
+FROM events e
+LEFT JOIN orders o ON o.event_id = e.id
+GROUP BY e.id, e.title
+ORDER BY e.id;
+
+-- 3. Ən azı 3 bilet satılan tədbirlər — HAVING qrupu süzür
+SELECT e.id, e.title, SUM(o.quantity) AS tickets_sold
+FROM events e
+INNER JOIN orders o ON o.event_id = e.id
+GROUP BY e.id, e.title
+HAVING SUM(o.quantity) >= 3
+ORDER BY tickets_sold DESC, e.id;
