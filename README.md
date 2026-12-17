@@ -36,6 +36,7 @@ Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevi
 - Olmayan user-ə tədbir yazmaq və tədbiri olan user-i silmək olmur — FK qoruyur. Kateqoriyası və ya sifarişi olan tədbir də silinmir (Dərs 29)
 - `db/schema.sql`-də sıra: yaratmaq — əvvəl istinad olunan, silmək — əvvəl istinad edən
 - Query-lər: `db/joins.sql` (Dərs 15), `db/reports.sql` (Dərs 17) — `npm run db:psql`-ə köçürüb işlət
+- API-də tədbirin `organizerId`-si var; POST-da məcburidir (Dərs 22-də token-dən gələcək)
 - `events.category` sütunu hələlik qalır, API onu işlədir. Dərs 20-də kateqoriyalar API-yə `event_categories`-dən gələcək
 
 ## Hesabat (Dərs 17)
@@ -47,7 +48,6 @@ Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevi
 ```
 
 JOIN sətirləri çoxaldır: iki sifarişi olan tədbir nəticədə iki sətirdir. Ona görə tədbirlər `COUNT(DISTINCT e.id)` ilə sayılır.
-- API-də tədbirin `organizerId`-si var; POST-da məcburidir (Dərs 22-də token-dən gələcək)
 
 ## Tipli SQL (Dərs 16)
 
@@ -98,7 +98,7 @@ Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders
 
 ```bash
 docker compose up -d --wait   # Postgres
-npm run db:reset              # cədvəl + 7 tədbir
+npm run db:reset              # cədvəllər və seed data
 cp .env.example .env          # Dərs 9-dan
 npm run dev                   # tsx watch: dəyişəndə restart, tip yoxlamır
 ```
