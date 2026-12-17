@@ -5,6 +5,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import { fakeUser } from "./middleware/fakeUser.js";
 import { eventsRouter } from "./routes/eventsRouter.js";
 import { meRouter } from "./routes/meRouter.js";
+import { organizersRouter } from "./routes/organizersRouter.js";
 
 const app = express();
 const PORT = 3000;
@@ -19,6 +20,7 @@ app.get("/", (req, res) => {
 
 app.use("/events", eventsRouter);
 app.use("/me", meRouter);
+app.use("/organizers", organizersRouter);
 
 app.use(notFound);
 app.use(errorHandler);

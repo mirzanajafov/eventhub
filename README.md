@@ -17,6 +17,8 @@ Request yuxarıdan aşağı keçir, hər qat yalnız özündən aşağıdakını
 | services | `src/services/eventsService.ts` | Qaydalar: default `status`, PATCH-in merge-i |
 | repositories | `src/repositories/eventsRepository.ts` | Yalnız SQL (`pg`) |
 
+Təşkilatçılar üçün eyni dörd qat: `organizersRouter.ts` → `organizersController.ts` → `organizersService.ts` → `organizersRepository.ts` (Dərs 17).
+
 Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevirir.
 
 `req.user` hələlik saxtadır: `x-user-id` header-indən (`src/middleware/fakeUser.ts`), tipi `src/types/express.d.ts`-dədir. `GET /me` header ilə `{"id":3}`, header-siz 401 qaytarır. Dərs 22-də JWT gələcək.
