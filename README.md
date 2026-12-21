@@ -2,7 +2,7 @@
 
 Node.js backend kursunun dərs layihəsi — tədbir və bilet platforması. Hər dərs bu repo-nu bir addım irəli aparır.
 
-Stack: Node.js 24 · Express 5 · TypeScript 7 (`tsc`, `tsx`) · PostgreSQL 18 (Docker Compose) · `pg` · Postman.
+Stack: Node.js 24 · Express 5 · TypeScript 7 (`tsc`, `tsx`) · PostgreSQL 18 (Docker Compose) · `pg` · Prisma 7 · Postman.
 
 Dərs 13-dən bütün server kodu TypeScript-dədir (`src/**/*.ts`).
 
@@ -34,10 +34,26 @@ Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevi
 | `orders` | `user_id`, `event_id`, `quantity`, `total_price`, `created_at` |
 
 - Olmayan user-ə tədbir yazmaq və tədbiri olan user-i silmək olmur — FK qoruyur. Kateqoriyası və ya sifarişi olan tədbir də silinmir (Dərs 29)
-- `db/schema.sql`-də sıra: yaratmaq — əvvəl istinad olunan, silmək — əvvəl istinad edən
+- Cədvəlləri Dərs 18-dən Prisma migration-ları yaradır (`prisma/migrations/`), `db/schema.sql` yoxdur. `db/seed.sql` yalnız data yazır
 - Query-lər: `db/joins.sql` (Dərs 15), `db/reports.sql` (Dərs 17) — `npm run db:psql`-ə köçürüb işlət
 - API-də tədbirin `organizerId`-si var; POST-da məcburidir (Dərs 22-də token-dən gələcək)
 - `events.category` sütunu hələlik qalır, API onu işlədir. Dərs 20-də kateqoriyalar API-yə `event_categories`-dən gələcək
+
+## Prisma (Dərs 18)
+
+Bazanın forması bir yerdədir — `prisma/schema.prisma`. Oradan iki şey çıxır:
+
+| Əmr | Nə edir | Nəticə |
+|---|---|---|
+| `npx prisma migrate dev --name <ad>` | schema ilə bazanı müqayisə edir, fərqi SQL kimi yazır və tətbiq edir | `prisma/migrations/<vaxt>_<ad>/migration.sql` + baza |
+| `npx prisma generate` | schema-dan TypeScript client yaradır | `src/generated/prisma/` (Git-ə getmir) |
+
+- **Prisma 7-də `migrate dev` client-i yeniləmir.** Ona görə `npm run db:migrate` ikisini birlikdə edir: `prisma migrate dev && prisma generate` (migration-ın adını soruşur)
+- `npm run db:reset` — `prisma migrate reset --force && prisma db seed`: bazanı silir, bütün migration-ları təzədən tətbiq edir, `db/seed.sql`-i yazır
+- Modellər PascalCase, sahələr camelCase-dir; bazadakı adlar `@map` / `@@map` ilə qalıb — `db/*.sql` və `pg` ilə yazılmış repository-lər dəyişməyib
+- `role` və `status` — Postgres enum (`Role`, `EventStatus`). `quantity > 0` CHECK-i Prisma schema-sında yazılmır, hazırda bazada yoxdur
+- Client: `src/lib/prisma.ts` (`PrismaPg` adapter). Sınaq: `npx tsx --env-file=.env scripts/prisma-check.ts`. Repository-lər Dərs 19-da Prisma-ya keçəcək
+- Versiya həmişə açıq: `prisma@7`, `@prisma/client@7` — versiyasız `prisma` 8 RC gətirir. `npm audit fix --force` işlətməyin: Prisma-nı 6-ya endirir
 
 ## Hesabat (Dərs 17)
 
@@ -75,6 +91,7 @@ Dərsə başlamazdan əvvəl öz işinizi commit edin, sonra yeni dərsin başla
 git fetch origin
 git switch -c ders-18 origin/ders-18-start
 npm install
+npx prisma generate   # Dərs 18-dən: client Git-də yoxdur
 ```
 
 Köhnə işiniz öz branch-ında qalır, toqquşma olmur. İki dərs arasında nə dəyişdiyini görmək üçün:
@@ -98,8 +115,9 @@ Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders
 
 ```bash
 docker compose up -d --wait   # Postgres
-npm run db:reset              # cədvəllər və seed data
 cp .env.example .env          # Dərs 9-dan
+npm run db:reset              # Prisma migration-ları + seed data
+npx prisma generate           # Dərs 18: src/generated/prisma — Git-də yoxdur, hər clone-dan sonra
 npm run dev                   # tsx watch: dəyişəndə restart, tip yoxlamır
 ```
 
@@ -121,6 +139,7 @@ npx tsx scripts/create-event.ts   # Dərs 11: API-yə tipli POST
 npx tsx scripts/publish.ts        # Dərs 11: #7 DRAFT → PUBLISHED (PATCH)
 npx tsx scripts/publish.ts 99     # Dərs 12: id terminaldan; tapılmasa — «not found»
 npx tsx scripts/create-draft.ts   # Dərs 12: DRAFT tədbir yaradır
+npx tsx --env-file=.env scripts/prisma-check.ts   # Dərs 18: Prisma Client ilə oxumaq
 ```
 
 Postman: Import → `postman/eventhub.postman_collection.json` → Replace.
