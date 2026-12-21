@@ -20,12 +20,13 @@ enum EventStatus {
 }
 
 model User {
-  id     Int     @id @default(autoincrement())
-  name   String
-  email  String  @unique
-  role   Role    @default(ATTENDEE)
-  events Event[]
-  orders Order[]
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  role      Role     @default(ATTENDEE)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  events    Event[]
+  orders    Order[]
 
   @@map("users")
 }

@@ -12,4 +12,16 @@ for (const event of events) {
   console.log(`#${event.id} ${event.title} · ${event.status} · ${event.createdAt.toISOString()}`);
 }
 
+const organizers = await prisma.user.findMany({
+  where: { role: "ORGANIZER" },
+  select: { id: true, name: true, createdAt: true },
+  orderBy: { id: "asc" },
+});
+
+console.log("");
+console.log(`ORGANIZER: ${organizers.length}`);
+for (const user of organizers) {
+  console.log(`#${user.id} ${user.name} · ${user.createdAt.toISOString()}`);
+}
+
 await prisma.$disconnect();
