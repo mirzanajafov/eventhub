@@ -20,56 +20,60 @@ enum EventStatus {
 }
 
 model User {
-  id     Int      @id @default(autoincrement())
+  id     Int     @id @default(autoincrement())
   name   String
-  email  String   @unique
-  role   Role     @default(ATTENDEE)
+  email  String  @unique
+  role   Role    @default(ATTENDEE)
   events Event[]
-  orders orders[]
+  orders Order[]
 
   @@map("users")
 }
 
 model Event {
-  id               Int                @id @default(autoincrement())
-  title            String
-  city             String
-  category         String?
-  price            Decimal            @db.Decimal(10, 2)
-  capacity         Int
-  startsAt         DateTime           @map("starts_at") @db.Timestamptz(3)
-  status           EventStatus        @default(PUBLISHED)
-  organizerId      Int                @map("organizer_id")
-  organizer        User               @relation(fields: [organizerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  event_categories event_categories[]
-  orders           orders[]
+  id          Int             @id @default(autoincrement())
+  title       String
+  city        String
+  category    String?
+  price       Decimal         @db.Decimal(10, 2)
+  capacity    Int
+  startsAt    DateTime        @map("starts_at") @db.Timestamptz(3)
+  status      EventStatus     @default(PUBLISHED)
+  organizerId Int             @map("organizer_id")
+  organizer   User            @relation(fields: [organizerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  categories  EventCategory[]
+  orders      Order[]
 
   @@map("events")
 }
 
-model categories {
-  id               Int                @id @default(autoincrement())
-  name             String             @unique
-  event_categories event_categories[]
+model Category {
+  id     Int             @id @default(autoincrement())
+  name   String          @unique
+  events EventCategory[]
+
+  @@map("categories")
 }
 
-model event_categories {
-  event_id    Int
-  category_id Int
-  categories  categories @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  events      Event      @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+model EventCategory {
+  eventId    Int      @map("event_id")
+  categoryId Int      @map("category_id")
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
-  @@id([event_id, category_id])
+  @@id([eventId, categoryId])
+  @@map("event_categories")
 }
 
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
-model orders {
-  id          Int      @id @default(autoincrement())
-  user_id     Int
-  event_id    Int
-  quantity    Int
-  total_price Decimal  @db.Decimal(10, 2)
-  created_at  DateTime @default(now()) @db.Timestamptz(6)
-  events      Event    @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  users       User     @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+model Order {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  eventId    Int      @map("event_id")
+  quantity   Int
+  totalPrice Decimal  @map("total_price") @db.Decimal(10, 2)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  user       User     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("orders")
 }
