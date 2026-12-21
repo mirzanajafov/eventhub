@@ -1917,6 +1917,94 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Dərs 18 — Prisma-dan sonra",
+      "item": [
+        {
+          "name": "00 · GET /events/5 — təşkilatçı ilə",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01 · GET /events?status=DRAFT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events?status=DRAFT",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "DRAFT"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 · GET /events?status=draft — enum kiçik hərfi tanımır",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events?status=draft",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "draft"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 · GET /organizers/3/stats — Ganja Music Club",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizers/3/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizers",
+                "3",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
