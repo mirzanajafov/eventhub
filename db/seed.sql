@@ -1,5 +1,5 @@
 -- EventHub · 7 user, 7 tədbir (Dərs 15), 5 kateqoriya, 8 sifariş (Dərs 17). id-ləri DB verir (1-dən, bu sırayla).
--- Bu seed Dərs 17-nin schema.sql-i ilə işləyir (categories, event_categories, orders) — schema-nı dərsdə yazırıq.
+-- Cədvəlləri Prisma migration-ları yaradır (Dərs 18, prisma/migrations). Bu fayl yalnız data yazır: npx prisma db seed.
 -- users: 4 ORGANIZER (Sheki Crafts-ın hələ tədbiri yoxdur), 1 ADMIN, 2 ATTENDEE.
 INSERT INTO users (name, email, role)
 VALUES

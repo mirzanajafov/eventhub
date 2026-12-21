@@ -6,6 +6,8 @@ export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
+    // Bazanı doldurmaq — prisma db seed bu əmri işlədir. Data hələlik SQL-dədir.
+    seed: "docker compose exec -T db psql -U eventhub -d eventhub -f /db/seed.sql",
   },
   datasource: {
     url: env("DATABASE_URL"),
