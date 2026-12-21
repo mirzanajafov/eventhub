@@ -40,6 +40,7 @@ model Event {
   startsAt    DateTime        @map("starts_at") @db.Timestamptz(3)
   status      EventStatus     @default(PUBLISHED)
   organizerId Int             @map("organizer_id")
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
   organizer   User            @relation(fields: [organizerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   categories  EventCategory[]
   orders      Order[]

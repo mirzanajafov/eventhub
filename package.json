@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "report": "tsx scripts/report.ts",
     "db:psql": "docker compose exec db psql -U eventhub -d eventhub",
-    "db:reset": "prisma migrate reset --force && prisma db seed"
+    "db:reset": "prisma migrate reset --force && prisma db seed",
+    "db:migrate": "prisma migrate dev && prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
