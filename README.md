@@ -15,7 +15,7 @@ Request yuxarıdan aşağı keçir, hər qat yalnız özündən aşağıdakını
 | routes | `src/routes/eventsRouter.ts` | URL + method → middleware və controller |
 | controllers | `src/controllers/eventsController.ts` | HTTP: `req`-dən oxuyur, status və JSON qaytarır |
 | services | `src/services/eventsService.ts` | Qaydalar: default `status`, PATCH-in merge-i |
-| repositories | `src/repositories/eventsRepository.ts` | Yalnız SQL (`pg`) |
+| repositories | `src/repositories/eventsRepository.ts` | Yalnız baza (Prisma Client, Dərs 19) |
 
 Təşkilatçılar üçün eyni dörd qat: `organizersRouter.ts` → `organizersController.ts` → `organizersService.ts` → `organizersRepository.ts` (Dərs 17).
 
@@ -50,10 +50,28 @@ Bazanın forması bir yerdədir — `prisma/schema.prisma`. Oradan iki şey çı
 
 - **Prisma 7-də `migrate dev` client-i yeniləmir.** Ona görə `npm run db:migrate` ikisini birlikdə edir: `prisma migrate dev && prisma generate` (migration-ın adını soruşur)
 - `npm run db:reset` — `prisma migrate reset --force && prisma db seed`: bazanı silir, bütün migration-ları təzədən tətbiq edir, `db/seed.sql`-i yazır
-- Modellər PascalCase, sahələr camelCase-dir; bazadakı adlar `@map` / `@@map` ilə qalıb — `db/*.sql` və `pg` ilə yazılmış repository-lər dəyişməyib
+- Modellər PascalCase, sahələr camelCase-dir; bazadakı adlar `@map` / `@@map` ilə qalıb — `db/*.sql` və `pg` ilə yazılmış SQL dəyişməyib
 - `role` və `status` — Postgres enum (`Role`, `EventStatus`). `quantity > 0` CHECK-i Prisma schema-sında yazılmır, hazırda bazada yoxdur
-- Client: `src/lib/prisma.ts` (`PrismaPg` adapter). Sınaq: `npx tsx --env-file=.env scripts/prisma-check.ts`. Repository-lər Dərs 19-da Prisma-ya keçəcək
+- Client: `src/lib/prisma.ts` (`PrismaPg` adapter). Sınaq: `npx tsx --env-file=.env scripts/prisma-check.ts`
 - Versiya həmişə açıq: `prisma@7`, `@prisma/client@7` — versiyasız `prisma` 8 RC gətirir. `npm audit fix --force` işlətməyin: Prisma-nı 6-ya endirir
+
+## Prisma Client ilə CRUD (Dərs 19)
+
+`eventsRepository.ts` artıq SQL yazmır. Hər function-un qarşılığı:
+
+| Function | Əvvəl (pg) | İndi (Prisma) | Tapılmasa |
+|---|---|---|---|
+| `findAll` | `SELECT ... WHERE ...` | `findMany({ where, include, orderBy })` | `[]` |
+| `findByIdWithOrganizer` | `SELECT ... JOIN ... WHERE e.id = $1` | `findUnique({ where, include })` | `null` |
+| `insert` | `INSERT ... RETURNING` | `create({ data })`, təşkilatçı — `connect` | — |
+| `update` | `UPDATE ... RETURNING` | `updateManyAndReturn({ where, data })` | `[]` → `null` |
+| `remove` | `DELETE` | `deleteMany({ where })` | `count: 0` → `false` |
+
+- **`update()` və `delete()` olmayan id-də exception atır** (`P2025`) — API 500 verərdi. `...Many` variantları atmır, ona görə 404 yerində qalır
+- **`updateMany...` / `deleteMany`-də `where`-i unutma:** `where` olmasa, bütün sətirlər dəyişir
+- **`undefined` — «toxunma»:** `where`-də şərt yoxdur, `data`-da sahə dəyişmir. `null` isə bazaya NULL yazır
+- Prisma-nın obyekti API-nin forması deyil: `price` — `Decimal`, `startsAt` — `Date`. Çevirmə `toEvent`-dədir
+- `organizersRepository.ts` (hesabat) `pg` ilə qalır — Dərs 32
 
 ## Hesabat (Dərs 17)
 
@@ -68,15 +86,9 @@ JOIN sətirləri çoxaldır: iki sifarişi olan tədbir nəticədə iki sətirdi
 ## Tipli SQL (Dərs 16)
 
 `pool.query<T>()`-dakı `T` type assertion-dur: tsc ona inanır, pg isə sətri olduğu kimi qaytarır və heç nəyi yoxlamır.
-Ona görə repository-də iki forma var:
+Dərs 19-dan bu yol yalnız `organizersRepository.ts`-də qalır: `OrganizerStatsRow` — DB-dəki kimi (`event_count`, string), `toOrganizerStats(row)` — API-nin forması.
 
-| Tip | Harada | Sahələr |
-|---|---|---|
-| `EventRow` | yalnız `eventsRepository.ts` | DB-dəki kimi: `starts_at` (`Date`), `organizer_id` |
-| `Event` | API, service, controller | JSON-dakı kimi: `startsAt` (ISO mətn), `organizerId` |
-
-`toEvent(row)` birini o birinə çevirir — snake_case → camelCase yalnız orada olur.
-`GET /events/:id` və `GET /events` təşkilatçını da qaytarır (JOIN): `"organizer": { "id": 2, "name": "Baku Dev Community" }`.
+`GET /events/:id` və `GET /events` təşkilatçını da qaytarır: `"organizer": { "id": 2, "name": "Baku Dev Community" }`.
 
 ## Hər dərsin əvvəlində
 

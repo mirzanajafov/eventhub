@@ -1,6 +1,6 @@
 import { prisma } from "../src/lib/prisma.js";
 
-// Dərs 18 — Prisma Client-in ilk sınağı. Repository hələ pg ilədir (Dərs 19).
+// Dərs 18 — Prisma Client-in ilk sınağı. Dərs 19-dan eventsRepository.ts da Prisma ilədir.
 const events = await prisma.event.findMany({
   where: { status: "PUBLISHED" },
   select: { id: true, title: true, status: true, createdAt: true },
