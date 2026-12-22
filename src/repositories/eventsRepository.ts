@@ -5,7 +5,7 @@ import type { Category, Event, EventFilters, EventStatus, EventWithOrganizer } f
 // Repository — yalnız baza. req, res, status kodu bilmir. SQL-i Prisma yazır.
 
 // Hələ pg ilə qalanlar. Prisma-ya keçən hər function buradan çıxır.
-export { findById, insert, update, remove } from "./eventsRepository.pg.js";
+export { findById, update, remove } from "./eventsRepository.pg.js";
 
 // Prisma-nın obyekti → API-nin forması: Decimal → number, Date → ISO mətn.
 function toEvent(row: EventModel): Event {
@@ -58,4 +58,21 @@ export async function findByIdWithOrganizer(id: number): Promise<EventWithOrgani
   }
 
   return toEventWithOrganizer(row);
+}
+
+export async function insert(event: Omit<Event, "id">): Promise<Event> {
+  const row = await prisma.event.create({
+    data: {
+      title: event.title,
+      city: event.city,
+      category: event.category,
+      price: event.price,
+      capacity: event.capacity,
+      startsAt: new Date(event.startsAt),
+      status: event.status,
+      organizer: { connect: { id: event.organizerId } },
+    },
+  });
+
+  return toEvent(row);
 }
