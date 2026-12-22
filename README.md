@@ -14,7 +14,7 @@ Request yuxarıdan aşağı keçir, hər qat yalnız özündən aşağıdakını
 |---|---|---|
 | routes | `src/routes/eventsRouter.ts` | URL + method → middleware və controller |
 | controllers | `src/controllers/eventsController.ts` | HTTP: `req`-dən oxuyur, status və JSON qaytarır |
-| services | `src/services/eventsService.ts` | Qaydalar: default `status`, PATCH-in merge-i |
+| services | `src/services/eventsService.ts` | Qaydalar: default `status` və `category` |
 | repositories | `src/repositories/eventsRepository.ts` | Yalnız baza (Prisma Client, Dərs 19) |
 
 Təşkilatçılar üçün eyni dörd qat: `organizersRouter.ts` → `organizersController.ts` → `organizersService.ts` → `organizersRepository.ts` (Dərs 17).
