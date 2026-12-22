@@ -4,9 +4,6 @@ import type { Category, Event, EventFilters, EventStatus, EventWithOrganizer, Up
 
 // Repository — yalnız baza. req, res, status kodu bilmir. SQL-i Prisma yazır.
 
-// Hələ pg ilə qalanlar. Prisma-ya keçən hər function buradan çıxır.
-export { remove } from "./eventsRepository.pg.js";
-
 // Prisma-nın obyekti → API-nin forması: Decimal → number, Date → ISO mətn.
 function toEvent(row: EventModel): Event {
   return {
@@ -100,4 +97,9 @@ export async function update(id: number, changes: UpdateEventInput): Promise<Eve
   }
 
   return toEvent(row);
+}
+
+export async function remove(id: number): Promise<boolean> {
+  const result = await prisma.event.deleteMany({ where: { id } });
+  return result.count === 1;
 }
