@@ -1,11 +1,11 @@
 import { prisma } from "../lib/prisma.js";
 import type { Event as EventModel } from "../generated/prisma/client.js";
-import type { Category, Event, EventFilters, EventStatus, EventWithOrganizer } from "../types/event.js";
+import type { Category, Event, EventFilters, EventStatus, EventWithOrganizer, UpdateEventInput } from "../types/event.js";
 
 // Repository — yalnız baza. req, res, status kodu bilmir. SQL-i Prisma yazır.
 
 // Hələ pg ilə qalanlar. Prisma-ya keçən hər function buradan çıxır.
-export { findById, update, remove } from "./eventsRepository.pg.js";
+export { remove } from "./eventsRepository.pg.js";
 
 // Prisma-nın obyekti → API-nin forması: Decimal → number, Date → ISO mətn.
 function toEvent(row: EventModel): Event {
@@ -73,6 +73,31 @@ export async function insert(event: Omit<Event, "id">): Promise<Event> {
       organizer: { connect: { id: event.organizerId } },
     },
   });
+
+  return toEvent(row);
+}
+
+// changes-də olmayan sahə undefined-dır — Prisma ona toxunmur.
+// update() olmayan id-də exception atır (P2025), updateManyAndReturn() boş array qaytarır.
+export async function update(id: number, changes: UpdateEventInput): Promise<Event | null> {
+  const rows = await prisma.event.updateManyAndReturn({
+    where: { id },
+    data: {
+      title: changes.title,
+      city: changes.city,
+      category: changes.category,
+      price: changes.price,
+      capacity: changes.capacity,
+      startsAt: changes.startsAt === undefined ? undefined : new Date(changes.startsAt),
+      status: changes.status,
+      organizerId: changes.organizerId,
+    },
+  });
+  const row = rows[0];
+
+  if (row === undefined) {
+    return null;
+  }
 
   return toEvent(row);
 }

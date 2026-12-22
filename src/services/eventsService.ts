@@ -19,13 +19,7 @@ export async function createEvent(input: CreateEventInput): Promise<Event> {
 }
 
 export async function updateEvent(id: number, changes: UpdateEventInput): Promise<Event | null> {
-  const old = await eventsRepository.findById(id);
-
-  if (old === null) {
-    return null;
-  }
-
-  return eventsRepository.update(id, { ...old, ...changes });
+  return eventsRepository.update(id, changes);
 }
 
 export async function deleteEvent(id: number): Promise<boolean> {
