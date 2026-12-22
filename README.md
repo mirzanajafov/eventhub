@@ -89,25 +89,26 @@ Dərsə başlamazdan əvvəl öz işinizi commit edin, sonra yeni dərsin başla
 
 ```bash
 git fetch origin
-git switch -c ders-18 origin/ders-18-start
+git switch -c ders-19 origin/ders-19-start
 npm install
 npx prisma generate   # Dərs 18-dən: client Git-də yoxdur
+npm run db:reset      # migration-lar + seed
 ```
 
 Köhnə işiniz öz branch-ında qalır, toqquşma olmur. İki dərs arasında nə dəyişdiyini görmək üçün:
 
 ```bash
-git diff origin/ders-17-end origin/ders-18-end
+git diff origin/ders-18-end origin/ders-19-end
 ```
 
 ## Həllər harada?
 
 Ayrıca `solutions` qovluğu yoxdur — həll Git tarixçəsinin özüdür. Hər tapşırıq bir commit-dir,
-məsələn «Dərs 18 · Tapşırıq 1: Category, EventCategory, Order — @map və @@map».
+məsələn «Dərs 19 · Tapşırıq 1: findAll — where, include, orderBy».
 
 - **Brauzerdə:** GitHub-da **Commits** → tapşırığın commit-i → yaşıl sətirlər əlavə olunan, qırmızılar silinən koddur
-- **Bütün dərsin fərqi:** `git diff origin/ders-18-start origin/ders-18-end`
-- **Bir faylı həlldən götürmək:** `git checkout origin/ders-18-end -- prisma/schema.prisma`
+- **Bütün dərsin fərqi:** `git diff origin/ders-19-start origin/ders-19-end`
+- **Bir faylı həlldən götürmək:** `git checkout origin/ders-19-end -- src/repositories/eventsRepository.ts`
 
 Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders-NN-start` və `ders-NN-end` branch-larında kod yazmayın — öz branch-ınızı açın.
 
