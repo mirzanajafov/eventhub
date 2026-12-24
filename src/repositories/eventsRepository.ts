@@ -1,6 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import type { Event as EventModel } from "../generated/prisma/client.js";
-import type { Category, Event, EventFilters, EventStatus, EventWithOrganizer, UpdateEventInput } from "../types/event.js";
+import type { Category, Event, EventFilters, EventStatus, EventWithRelations, UpdateEventInput } from "../types/event.js";
 
 // Repository — yalnız baza. req, res, status kodu bilmir. SQL-i Prisma yazır.
 
@@ -20,15 +20,15 @@ function toEvent(row: EventModel): Event {
 }
 
 // include ilə gələn obyekt: tədbir + təşkilatçının id-si və adı.
-interface EventModelWithOrganizer extends EventModel {
+interface EventModelWithRelations extends EventModel {
   organizer: { id: number; name: string };
 }
 
-function toEventWithOrganizer(row: EventModelWithOrganizer): EventWithOrganizer {
+function toEventWithRelations(row: EventModelWithRelations): EventWithRelations {
   return { ...toEvent(row), organizer: row.organizer };
 }
 
-export async function findAll(filters: EventFilters): Promise<EventWithOrganizer[]> {
+export async function findAll(filters: EventFilters): Promise<EventWithRelations[]> {
   const rows = await prisma.event.findMany({
     where: {
       city: { equals: filters.city, mode: "insensitive" },
@@ -41,10 +41,10 @@ export async function findAll(filters: EventFilters): Promise<EventWithOrganizer
     orderBy: { id: "asc" },
   });
 
-  return rows.map(toEventWithOrganizer);
+  return rows.map(toEventWithRelations);
 }
 
-export async function findByIdWithOrganizer(id: number): Promise<EventWithOrganizer | null> {
+export async function findById(id: number): Promise<EventWithRelations | null> {
   const row = await prisma.event.findUnique({
     where: { id },
     include: { organizer: { select: { id: true, name: true } } },
@@ -54,7 +54,7 @@ export async function findByIdWithOrganizer(id: number): Promise<EventWithOrgani
     return null;
   }
 
-  return toEventWithOrganizer(row);
+  return toEventWithRelations(row);
 }
 
 export async function insert(event: Omit<Event, "id">): Promise<Event> {

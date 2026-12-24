@@ -138,7 +138,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
+              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"categories\": [\n    \"tech\"\n  ],\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -273,7 +273,7 @@
           "response": []
         },
         {
-          "name": "11 · Bonus — category cinema",
+          "name": "11 · Bonus — categories cinema",
           "request": {
             "method": "POST",
             "header": [
@@ -293,7 +293,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Film Night\",\n  \"city\": \"Sheki\",\n  \"category\": \"cinema\",\n  \"price\": 3,\n  \"capacity\": 50,\n  \"organizerId\": 1\n}",
+              "raw": "{\n  \"title\": \"Film Night\",\n  \"city\": \"Sheki\",\n  \"categories\": [\n    \"cinema\"\n  ],\n  \"price\": 3,\n  \"capacity\": 50,\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -356,7 +356,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
+              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"categories\": [\n    \"tech\"\n  ],\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
               "options": {
                 "raw": {
                   "language": "text"
@@ -572,7 +572,7 @@
           "response": []
         },
         {
-          "name": "08 · Tapşırıq 1 — capacity 0, category cinema",
+          "name": "08 · Tapşırıq 1 — capacity 0, categories cinema",
           "request": {
             "method": "PATCH",
             "header": [
@@ -593,7 +593,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"capacity\": 0,\n  \"category\": \"cinema\"\n}",
+              "raw": "{\n  \"capacity\": 0,\n  \"categories\": [\n    \"cinema\"\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -730,7 +730,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"category\": \"tech\",\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
+              "raw": "{\n  \"title\": \"Node.js Study Group\",\n  \"city\": \"Ganja\",\n  \"categories\": [\n    \"tech\"\n  ],\n  \"price\": 0,\n  \"capacity\": 40,\n  \"startsAt\": \"2027-02-06T10:00:00.000Z\",\n  \"organizerId\": 2\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1036,7 +1036,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"startsAt\": \"2027-02-13T12:00:00.000Z\",\n  \"organizerId\": 1\n}",
+              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"categories\": [\n    \"food\"\n  ],\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"startsAt\": \"2027-02-13T12:00:00.000Z\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1200,7 +1200,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"organizerId\": 1\n}",
+              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"categories\": [\n    \"food\"\n  ],\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1231,7 +1231,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"category\": \"food\",\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"startsAt\": \"tomorrow\",\n  \"organizerId\": 1\n}",
+              "raw": "{\n  \"title\": \"Gabala Wine Festival\",\n  \"city\": \"Gabala\",\n  \"categories\": [\n    \"food\"\n  ],\n  \"price\": 12.5,\n  \"capacity\": 150,\n  \"startsAt\": \"tomorrow\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1320,7 +1320,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"category\": \"sport\",\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"DRAFT\",\n  \"organizerId\": 1\n}",
+              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"categories\": [\n    \"sport\"\n  ],\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"DRAFT\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1351,7 +1351,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"category\": \"sport\",\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"PUBLISED\",\n  \"organizerId\": 1\n}",
+              "raw": "{\n  \"title\": \"Ganja Chess Open\",\n  \"city\": \"Ganja\",\n  \"categories\": [\n    \"sport\"\n  ],\n  \"price\": 5,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-20T08:00:00.000Z\",\n  \"status\": \"PUBLISED\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1761,7 +1761,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Sumgayit Chess Open\",\n  \"city\": \"Sumgayit\",\n  \"category\": \"sport\",\n  \"price\": 3,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-27T08:00:00.000Z\",\n  \"organizerId\": 1\n}",
+              "raw": "{\n  \"title\": \"Sumgayit Chess Open\",\n  \"city\": \"Sumgayit\",\n  \"categories\": [\n    \"sport\"\n  ],\n  \"price\": 3,\n  \"capacity\": 64,\n  \"startsAt\": \"2027-02-27T08:00:00.000Z\",\n  \"organizerId\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2120,7 +2120,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Ganja Open Mic Night\",\n  \"city\": \"Ganja\",\n  \"category\": \"music\",\n  \"price\": 4,\n  \"capacity\": 60,\n  \"startsAt\": \"2027-03-06T15:00:00.000Z\",\n  \"organizerId\": 3\n}",
+              "raw": "{\n  \"title\": \"Ganja Open Mic Night\",\n  \"city\": \"Ganja\",\n  \"categories\": [\n    \"music\"\n  ],\n  \"price\": 4,\n  \"capacity\": 60,\n  \"startsAt\": \"2027-03-06T15:00:00.000Z\",\n  \"organizerId\": 3\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2232,6 +2232,213 @@
         },
         {
           "name": "09 · Bonus 2 — DELETE /events/3 (kateqoriyası və sifarişi var)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dərs 20 — kateqoriyalar",
+      "item": [
+        {
+          "name": "00 · GET /events/5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01 · GET /events?category=food",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events?category=food",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "food"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 · POST /events — Sheki Spice Fair",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Sheki Spice Fair\",\n  \"city\": \"Sheki\",\n  \"categories\": [\n    \"food\",\n    \"music\"\n  ],\n  \"price\": 6,\n  \"capacity\": 90,\n  \"startsAt\": \"2027-03-13T09:00:00.000Z\",\n  \"organizerId\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 · POST /events — categories cinema → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Sheki Spice Fair\",\n  \"city\": \"Sheki\",\n  \"categories\": [\n    \"food\",\n    \"cinema\"\n  ],\n  \"price\": 6,\n  \"capacity\": 90,\n  \"startsAt\": \"2027-03-13T09:00:00.000Z\",\n  \"organizerId\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 · DELETE /events/8",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/8",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 · Tapşırıq 2 — PATCH /events/5, categories → 400",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "5"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categories\": [\n    \"music\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 · Bonus 2 — POST təkrar kateqoriya → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Sheki Spice Fair\",\n  \"city\": \"Sheki\",\n  \"categories\": [\n    \"food\",\n    \"food\"\n  ],\n  \"price\": 6,\n  \"capacity\": 90,\n  \"startsAt\": \"2027-03-13T09:00:00.000Z\",\n  \"organizerId\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 · DELETE /events/3 — sifarişi var",
           "request": {
             "method": "DELETE",
             "header": [],

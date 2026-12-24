@@ -18,7 +18,7 @@ export interface Event {
 }
 
 // GET /events və GET /events/:id cavabı: tədbir + təşkilatçının id-si və adı.
-export interface EventWithOrganizer extends Event {
+export interface EventWithRelations extends Event {
   organizer: {
     id: number;
     name: string;

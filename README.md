@@ -62,7 +62,7 @@ Bazanın forması bir yerdədir — `prisma/schema.prisma`. Oradan iki şey çı
 | Function | Əvvəl (pg) | İndi (Prisma) | Tapılmasa |
 |---|---|---|---|
 | `findAll` | `SELECT ... WHERE ...` | `findMany({ where, include, orderBy })` | `[]` |
-| `findByIdWithOrganizer` | `SELECT ... JOIN ... WHERE e.id = $1` | `findUnique({ where, include })` | `null` |
+| `findById` | `SELECT ... JOIN ... WHERE e.id = $1` | `findUnique({ where, include })` | `null` |
 | `insert` | `INSERT ... RETURNING` | `create({ data })`, təşkilatçı — `connect` | — |
 | `update` | `UPDATE ... RETURNING` | `updateManyAndReturn({ where, data })` | `[]` → `null` |
 | `remove` | `DELETE` | `deleteMany({ where })` | `count: 0` → `false` |
@@ -101,26 +101,29 @@ Dərsə başlamazdan əvvəl öz işinizi commit edin, sonra yeni dərsin başla
 
 ```bash
 git fetch origin
-git switch -c ders-19 origin/ders-19-start
+git switch -c ders-20 origin/ders-20-start
+git clean -fdx prisma/migrations   # köhnə branch-dan qalan migration qovluqlarını silir
 npm install
 npx prisma generate   # Dərs 18-dən: client Git-də yoxdur
 npm run db:reset      # migration-lar + seed
 ```
 
+`git clean` sətri niyə var: sinifdə hər kəsin yaratdığı migration-ın vaxtı fərqlidir. Branch dəyişəndə köhnə qovluq yerində qala bilər, onda `db:reset` `P3015` və ya `P3018` verir. Bu əmr commit olunmamış migration-ları silir — ona görə yalnız commit-dən və `git switch`-dən sonra işlədin.
+
 Köhnə işiniz öz branch-ında qalır, toqquşma olmur. İki dərs arasında nə dəyişdiyini görmək üçün:
 
 ```bash
-git diff origin/ders-18-end origin/ders-19-end
+git diff origin/ders-19-end origin/ders-20-end
 ```
 
 ## Həllər harada?
 
 Ayrıca `solutions` qovluğu yoxdur — həll Git tarixçəsinin özüdür. Hər tapşırıq bir commit-dir,
-məsələn «Dərs 19 · Tapşırıq 1: findAll — where, include, orderBy».
+məsələn «Dərs 20 · Tapşırıq 1: ?category= filtri — some».
 
 - **Brauzerdə:** GitHub-da **Commits** → tapşırığın commit-i → yaşıl sətirlər əlavə olunan, qırmızılar silinən koddur
-- **Bütün dərsin fərqi:** `git diff origin/ders-19-start origin/ders-19-end`
-- **Bir faylı həlldən götürmək:** `git checkout origin/ders-19-end -- src/repositories/eventsRepository.ts`
+- **Bütün dərsin fərqi:** `git diff origin/ders-20-start origin/ders-20-end`
+- **Bir faylı həlldən götürmək:** `git checkout origin/ders-20-end -- src/repositories/eventsRepository.ts`
 
 Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders-NN-start` və `ders-NN-end` branch-larında kod yazmayın — öz branch-ınızı açın.
 
