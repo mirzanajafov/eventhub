@@ -22,7 +22,10 @@ function toEvent(row: EventModel): Event {
 // Tədbirlə birlikdə nə gəlir — GET /events və GET /events/:id üçün bir yerdə.
 const WITH_RELATIONS = {
   organizer: { select: { id: true, name: true } },
-  categories: { include: { category: true } },
+  categories: {
+    select: { category: { select: { name: true } } },
+    orderBy: { categoryId: "asc" },
+  },
 } satisfies Prisma.EventInclude;
 
 // WITH_RELATIONS ilə gələn obyekt.
