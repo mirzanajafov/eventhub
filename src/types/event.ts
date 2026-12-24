@@ -26,7 +26,7 @@ export interface EventWithRelations extends Event {
   categories: Category[];
 }
 
-// POST /events body-si: id-ni DB verir, category və status göndərilməyə bilər.
+// POST /events body-si: id-ni DB verir, categories və status göndərilməyə bilər.
 export interface CreateEventInput {
   title: string;
   city: string;
@@ -36,10 +36,11 @@ export interface CreateEventInput {
   startsAt: string;
   status?: EventStatus;
   organizerId: number;
+  categories?: Category[];
 }
 
-// PATCH /events/:id body-si: CreateEventInput-un hər sahəsi, amma hamısı optional.
-export type UpdateEventInput = Partial<CreateEventInput>;
+// PATCH /events/:id body-si: categories-dən başqa hər sahə, hamısı optional.
+export type UpdateEventInput = Partial<Omit<CreateEventInput, "categories">>;
 
 // GET /events?city=&category=&maxPrice=&status=&organizer= — query-dən gələn filtrlər: hamısı mətn, hamısı optional.
 export interface EventFilters {

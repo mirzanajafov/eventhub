@@ -10,11 +10,12 @@ export async function getEvent(id: number): Promise<EventWithRelations | null> {
   return eventsRepository.findById(id);
 }
 
-export async function createEvent(input: CreateEventInput): Promise<Event> {
+export async function createEvent(input: CreateEventInput): Promise<EventWithRelations> {
   return eventsRepository.insert({
     ...input,
     category: input.category ?? null,
     status: input.status ?? "PUBLISHED",
+    categories: input.categories ?? [],
   });
 }
 

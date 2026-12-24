@@ -72,7 +72,7 @@ export async function findById(id: number): Promise<EventWithRelations | null> {
   return toEventWithRelations(row);
 }
 
-export async function insert(event: Omit<Event, "id">): Promise<Event> {
+export async function insert(event: Omit<EventWithRelations, "id" | "organizer">): Promise<EventWithRelations> {
   const row = await prisma.event.create({
     data: {
       title: event.title,
@@ -83,10 +83,14 @@ export async function insert(event: Omit<Event, "id">): Promise<Event> {
       startsAt: new Date(event.startsAt),
       status: event.status,
       organizer: { connect: { id: event.organizerId } },
+      categories: {
+        create: event.categories.map((name) => ({ category: { connect: { name } } })),
+      },
     },
+    include: WITH_RELATIONS,
   });
 
-  return toEvent(row);
+  return toEventWithRelations(row);
 }
 
 // changes-də olmayan sahə undefined-dır — Prisma ona toxunmur.
