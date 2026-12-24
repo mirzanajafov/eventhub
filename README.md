@@ -14,7 +14,7 @@ Request yuxarıdan aşağı keçir, hər qat yalnız özündən aşağıdakını
 |---|---|---|
 | routes | `src/routes/eventsRouter.ts` | URL + method → middleware və controller |
 | controllers | `src/controllers/eventsController.ts` | HTTP: `req`-dən oxuyur, status və JSON qaytarır |
-| services | `src/services/eventsService.ts` | Qaydalar: default `status` və `category` |
+| services | `src/services/eventsService.ts` | Qaydalar: default `status` və `categories` |
 | repositories | `src/repositories/eventsRepository.ts` | Yalnız baza (Prisma Client, Dərs 19) |
 
 Təşkilatçılar üçün eyni dörd qat: `organizersRouter.ts` → `organizersController.ts` → `organizersService.ts` → `organizersRepository.ts` (Dərs 17).
@@ -33,11 +33,11 @@ Tapılmayan tədbir — repository `null` qaytarır, controller onu 404-ə çevi
 | `event_categories` | `event_id`, `category_id` — **M:N**, junction table; PK — iki sütun birlikdə |
 | `orders` | `user_id`, `event_id`, `quantity`, `total_price`, `created_at` |
 
-- Olmayan user-ə tədbir yazmaq və tədbiri olan user-i silmək olmur — FK qoruyur. Kateqoriyası və ya sifarişi olan tədbir də silinmir (Dərs 29)
+- Olmayan user-ə tədbir yazmaq və tədbiri olan user-i silmək olmur — FK qoruyur. Sifarişi olan tədbir də silinmir (Dərs 29). Tədbir silinəndə `event_categories`-dəki cütləri də silinir (`onDelete: Cascade`, Dərs 20)
 - Cədvəlləri Dərs 18-dən Prisma migration-ları yaradır (`prisma/migrations/`), `db/schema.sql` yoxdur. `db/seed.sql` yalnız data yazır
 - Query-lər: `db/joins.sql` (Dərs 15), `db/reports.sql` (Dərs 17) — `npm run db:psql`-ə köçürüb işlət
 - API-də tədbirin `organizerId`-si var; POST-da məcburidir (Dərs 22-də token-dən gələcək)
-- `events.category` sütunu hələlik qalır, API onu işlədir. Dərs 20-də kateqoriyalar API-yə `event_categories`-dən gələcək
+- `events.category` sütunu Dərs 20-də silinib. Kateqoriyalar yalnız `event_categories`-dədir
 
 ## Prisma (Dərs 18)
 
@@ -72,6 +72,21 @@ Bazanın forması bir yerdədir — `prisma/schema.prisma`. Oradan iki şey çı
 - **`undefined` — «toxunma»:** `where`-də şərt yoxdur, `data`-da sahə dəyişmir. `null` isə bazaya NULL yazır
 - Prisma-nın obyekti API-nin forması deyil: `price` — `Decimal`, `startsAt` — `Date`. Çevirmə `toEvent`-dədir
 - `organizersRepository.ts` (hesabat) `pg` ilə qalır — Dərs 32
+
+## Relation query-ləri (Dərs 20)
+
+`GET /events` və `GET /events/:id` təşkilatçı və kateqoriyalarla qayıdır, POST kateqoriyaları da yazır:
+
+```json
+{ "id": 5, "title": "Ganja Jazz Festival", "organizer": { "id": 3, "name": "Ganja Music Club" }, "categories": ["music", "food"] }
+```
+
+- Tədbirlə birlikdə nə gəldiyi bir yerdədir — `eventsRepository.ts`-dəki `WITH_RELATIONS`
+- **`include: { organizer: true }` user-in bütün sütunlarını gətirir** (email, role ...), tsc susur. Relation-da həmişə `select` ilə yalnız lazım olanı yaz
+- **`satisfies Prisma.EventInclude`** səhv sahə adını tutur. TypeScript 6 və 7 Prisma çağırışının içindəki naməlum sahəni özü tutmur, sorğu işə düşəndə xəta verir
+- `?category=food` → `categories: { some: { category: { name } } }`. Filtr yoxdursa, bütün şərt `undefined` olmalıdır: `some: { category: { name: undefined } }` kateqoriyasız tədbirləri siyahıdan atır
+- POST: `categories: { create: [{ category: { connect: { name } } }] }` — cüt yaranır, kateqoriya artıq var. Hamısı bir transaction-dadır
+- `PATCH` kateqoriyaları dəyişmir: `categories` göndərilsə, 400
 
 ## Hesabat (Dərs 17)
 
