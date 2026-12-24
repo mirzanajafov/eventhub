@@ -10,7 +10,6 @@ function toEvent(row: EventModel): Event {
     id: row.id,
     title: row.title,
     city: row.city,
-    category: row.category as Category | null,
     price: row.price.toNumber(),
     capacity: row.capacity,
     startsAt: row.startsAt.toISOString(),
@@ -77,7 +76,6 @@ export async function insert(event: Omit<EventWithRelations, "id" | "organizer">
     data: {
       title: event.title,
       city: event.city,
-      category: event.category,
       price: event.price,
       capacity: event.capacity,
       startsAt: new Date(event.startsAt),
@@ -101,7 +99,6 @@ export async function update(id: number, changes: UpdateEventInput): Promise<Eve
     data: {
       title: changes.title,
       city: changes.city,
-      category: changes.category,
       price: changes.price,
       capacity: changes.capacity,
       startsAt: changes.startsAt === undefined ? undefined : new Date(changes.startsAt),

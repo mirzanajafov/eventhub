@@ -9,7 +9,6 @@ export interface Event {
   readonly id: number;
   title: string;
   city: string;
-  category: Category | null;
   price: number;
   capacity: number;
   startsAt: string;
@@ -30,7 +29,6 @@ export interface EventWithRelations extends Event {
 export interface CreateEventInput {
   title: string;
   city: string;
-  category?: Category;
   price: number;
   capacity: number;
   startsAt: string;

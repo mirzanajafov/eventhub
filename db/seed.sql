@@ -22,12 +22,6 @@ VALUES
   ('Plov Masterclass', 'Ganja', 20, 25, '2027-01-16T09:00:00.000Z', 'PUBLISHED', 1),
   ('Robotics Challenge', 'Sumgayit', 0, 60, '2027-01-23T07:00:00.000Z', 'DRAFT', 2);
 
--- Köhnə events.category sütunu (Dərs 8). Dərs 20-də sütunla birlikdə silinir.
-UPDATE events SET category = 'tech' WHERE id IN (1, 3, 7);
-UPDATE events SET category = 'music' WHERE id IN (2, 5);
-UPDATE events SET category = 'sport' WHERE id = 4;
-UPDATE events SET category = 'food' WHERE id = 6;
-
 -- categories: art-ın hələ tədbiri yoxdur.
 INSERT INTO categories (name)
 VALUES

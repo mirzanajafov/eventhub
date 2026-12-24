@@ -1,4 +1,4 @@
-import type { CreateEventInput, Event, UpdateEventInput } from "../src/types/event.js";
+import type { CreateEventInput, Event, EventWithRelations, UpdateEventInput } from "../src/types/event.js";
 
 const API_URL = "http://localhost:3000";
 
@@ -18,8 +18,8 @@ async function request<T>(method: string, path: string, body?: object): Promise<
   return data;
 }
 
-export async function listEvents(): Promise<Event[]> {
-  return request<Event[]>("GET", "/events");
+export async function listEvents(): Promise<EventWithRelations[]> {
+  return request<EventWithRelations[]>("GET", "/events");
 }
 
 export async function createEvent(input: CreateEventInput): Promise<Event> {

@@ -1,10 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 
-const CATEGORIES = ["tech", "music", "sport", "food"];
 const STATUSES = ["DRAFT", "PUBLISHED", "CANCELLED"];
 
 export function validateEventPatch(req: Request, res: Response, next: NextFunction): void {
-  const { title, city, category, price, capacity, status, organizerId } = req.body;
+  const { title, city, categories, price, capacity, status, organizerId } = req.body;
   const errors = [];
 
   if (Object.keys(req.body).length === 0) {
@@ -31,8 +30,8 @@ export function validateEventPatch(req: Request, res: Response, next: NextFuncti
     errors.push("organizerId must be a positive integer");
   }
 
-  if (category !== undefined && !CATEGORIES.includes(category)) {
-    errors.push(`category must be one of: ${CATEGORIES.join(", ")}`);
+  if (categories !== undefined) {
+    errors.push("categories cannot be changed with PATCH");
   }
 
   if (status !== undefined && !STATUSES.includes(status)) {

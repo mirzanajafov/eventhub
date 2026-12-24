@@ -1,4 +1,4 @@
-import type { Category, Event, EventStatus } from "../src/types/event.js";
+import type { Category, Event, EventStatus, EventWithRelations } from "../src/types/event.js";
 import { listEvents } from "./eventsApi.js";
 
 function totalCapacity(events: Event[]): number {
@@ -36,8 +36,8 @@ function eventsInCity(events: Event[], city: string): Event[] {
   return events.filter((event) => event.city === city);
 }
 
-function eventsInCategory(events: Event[], category: Category): Event[] {
-  return events.filter((event) => event.category === category);
+function eventsInCategory(events: EventWithRelations[], category: Category): EventWithRelations[] {
+  return events.filter((event) => event.categories.includes(category));
 }
 
 function averagePrice(events: Event[]): number {

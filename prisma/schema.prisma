@@ -35,7 +35,6 @@ model Event {
   id          Int             @id @default(autoincrement())
   title       String
   city        String
-  category    String?
   price       Decimal         @db.Decimal(10, 2)
   capacity    Int
   startsAt    DateTime        @map("starts_at") @db.Timestamptz(3)
@@ -60,7 +59,7 @@ model Category {
 model EventCategory {
   eventId    Int      @map("event_id")
   categoryId Int      @map("category_id")
-  event      Event    @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   category   Category @relation(fields: [categoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@id([eventId, categoryId])

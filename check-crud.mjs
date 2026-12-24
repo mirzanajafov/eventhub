@@ -9,7 +9,7 @@ const CONFIG = {
   validBody: {
     title: "Checkpoint Test Event",
     city: "Baku",
-    category: "tech",
+    categories: ["tech"],
     price: 7.5,
     capacity: 40,
     startsAt: "2027-02-01T10:00:00.000Z",
