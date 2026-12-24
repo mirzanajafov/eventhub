@@ -17,12 +17,13 @@ export interface Event {
   organizerId: number;
 }
 
-// GET /events və GET /events/:id cavabı: tədbir + təşkilatçının id-si və adı.
+// GET /events və GET /events/:id cavabı: tədbir + təşkilatçı + kateqoriyalar.
 export interface EventWithRelations extends Event {
   organizer: {
     id: number;
     name: string;
   };
+  categories: Category[];
 }
 
 // POST /events body-si: id-ni DB verir, category və status göndərilməyə bilər.

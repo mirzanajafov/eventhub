@@ -22,15 +22,21 @@ function toEvent(row: EventModel): Event {
 // Tədbirlə birlikdə nə gəlir — GET /events və GET /events/:id üçün bir yerdə.
 const WITH_RELATIONS = {
   organizer: { select: { id: true, name: true } },
+  categories: { include: { category: true } },
 } satisfies Prisma.EventInclude;
 
 // WITH_RELATIONS ilə gələn obyekt.
 interface EventModelWithRelations extends EventModel {
   organizer: { id: number; name: string };
+  categories: { category: { name: string } }[];
 }
 
 function toEventWithRelations(row: EventModelWithRelations): EventWithRelations {
-  return { ...toEvent(row), organizer: row.organizer };
+  return {
+    ...toEvent(row),
+    organizer: row.organizer,
+    categories: row.categories.map((link) => link.category.name as Category),
+  };
 }
 
 export async function findAll(filters: EventFilters): Promise<EventWithRelations[]> {
