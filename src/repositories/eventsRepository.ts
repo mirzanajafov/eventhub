@@ -1,5 +1,5 @@
 import { prisma } from "../lib/prisma.js";
-import type { Event as EventModel } from "../generated/prisma/client.js";
+import type { Event as EventModel, Prisma } from "../generated/prisma/client.js";
 import type { Category, Event, EventFilters, EventStatus, EventWithRelations, UpdateEventInput } from "../types/event.js";
 
 // Repository — yalnız baza. req, res, status kodu bilmir. SQL-i Prisma yazır.
@@ -19,7 +19,12 @@ function toEvent(row: EventModel): Event {
   };
 }
 
-// include ilə gələn obyekt: tədbir + təşkilatçının id-si və adı.
+// Tədbirlə birlikdə nə gəlir — GET /events və GET /events/:id üçün bir yerdə.
+const WITH_RELATIONS = {
+  organizer: { select: { id: true, name: true } },
+} satisfies Prisma.EventInclude;
+
+// WITH_RELATIONS ilə gələn obyekt.
 interface EventModelWithRelations extends EventModel {
   organizer: { id: number; name: string };
 }
@@ -37,7 +42,7 @@ export async function findAll(filters: EventFilters): Promise<EventWithRelations
       status: filters.status as EventStatus | undefined,
       organizer: { name: { equals: filters.organizer, mode: "insensitive" } },
     },
-    include: { organizer: { select: { id: true, name: true } } },
+    include: WITH_RELATIONS,
     orderBy: { id: "asc" },
   });
 
@@ -47,7 +52,7 @@ export async function findAll(filters: EventFilters): Promise<EventWithRelations
 export async function findById(id: number): Promise<EventWithRelations | null> {
   const row = await prisma.event.findUnique({
     where: { id },
-    include: { organizer: { select: { id: true, name: true } } },
+    include: WITH_RELATIONS,
   });
 
   if (row === null) {
