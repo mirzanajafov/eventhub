@@ -46,7 +46,8 @@ export async function findAll(filters: EventFilters): Promise<EventWithRelations
   const rows = await prisma.event.findMany({
     where: {
       city: { equals: filters.city, mode: "insensitive" },
-      category: filters.category,
+      categories:
+        filters.category === undefined ? undefined : { some: { category: { name: filters.category } } },
       price: { lte: filters.maxPrice },
       status: filters.status as EventStatus | undefined,
       organizer: { name: { equals: filters.organizer, mode: "insensitive" } },
