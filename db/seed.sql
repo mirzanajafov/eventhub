@@ -11,6 +11,17 @@ VALUES
   ('Mamed', 'mamed@example.com', 'ATTENDEE'),
   ('Fazil', 'fazil@example.com', 'ATTENDEE');
 
+-- Dərs 21 — password_hash ilə. Hamısının parolu eynidir: eventhub123 (yalnız lokal data).
+-- INSERT INTO users (name, email, role, password_hash)
+-- VALUES
+--   ('Tukazban', 'tukazban@example.com', 'ORGANIZER', '$2b$10$255wCdFbhBx2frTyHLb1Mu70PreB7ekltyiy.WelyafMh0g4ObVym'),
+--   ('Baku Dev Community', 'bakudev@example.com', 'ORGANIZER', '$2b$10$sVzfQMXU96tlfjdrP1F5oukuUYVj0Bj7CFg/ggZhLMHoDUS.v8dxq'),
+--   ('Ganja Music Club', 'ganjamusic@example.com', 'ORGANIZER', '$2b$10$k/PssuqgSXca1HhZZ6h1XOqMV6OBBHi8O8Ao80eTPGEeoQa71gRja'),
+--   ('Sheki Crafts', 'shekicrafts@example.com', 'ORGANIZER', '$2b$10$ZfnXZBB2BIQCGpp5oqLh6eZ1CtXaARVn49kPLjRvxslN.HRb//DLS'),
+--   ('Tofiq', 'tofiq@example.com', 'ADMIN', '$2b$10$eW7bZBgpyL.p09SVu3uX7OfFLT4juIhyNmL5Gy2ZC2z0xAmdl7DTC'),
+--   ('Mamed', 'mamed@example.com', 'ATTENDEE', '$2b$10$dup52J139tYrFsSZqNq2eOFHDjXfPJnDi82a/ivaw78TGlr4ML1aS'),
+--   ('Fazil', 'fazil@example.com', 'ATTENDEE', '$2b$10$HoVSs.zejJiPmfGMNj/UluNBGmCdu3OfSWq5BQou/99N7pyPY7036');
+
 -- events: status — 5 PUBLISHED, 1 CANCELLED (4), 1 DRAFT (7). organizer_id — users-dəki id.
 INSERT INTO events (title, city, price, capacity, starts_at, status, organizer_id)
 VALUES

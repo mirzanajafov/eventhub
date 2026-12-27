@@ -53,7 +53,7 @@ Bazanın forması bir yerdədir — `prisma/schema.prisma`. Oradan iki şey çı
 - Modellər PascalCase, sahələr camelCase-dir; bazadakı adlar `@map` / `@@map` ilə qalıb — `db/*.sql` və `pg` ilə yazılmış SQL dəyişməyib
 - `role` və `status` — Postgres enum (`Role`, `EventStatus`). `quantity > 0` CHECK-i Prisma schema-sında yazılmır, hazırda bazada yoxdur
 - Client: `src/lib/prisma.ts` (`PrismaPg` adapter). Sınaq: `npx tsx --env-file=.env scripts/prisma-check.ts`
-- Versiya həmişə açıq: `prisma@7`, `@prisma/client@7` — versiyasız `prisma` 8 RC gətirir. `npm audit fix --force` işlətməyin: Prisma-nı 6-ya endirir
+- Versiya həmişə açıq: `prisma@7`, `@prisma/client@7` — versiyasız `prisma` 8 gətirir, kurs 7-dədir. `npm audit fix --force` işlətməyin: Prisma-nı 6-ya endirir
 
 ## Prisma Client ilə CRUD (Dərs 19)
 
@@ -116,7 +116,7 @@ Dərsə başlamazdan əvvəl öz işinizi commit edin, sonra yeni dərsin başla
 
 ```bash
 git fetch origin
-git switch -c ders-20 origin/ders-20-start
+git switch -c ders-21 origin/ders-21-start
 git clean -fdx prisma/migrations   # köhnə branch-dan qalan migration qovluqlarını silir
 npm install
 npx prisma generate   # Dərs 18-dən: client Git-də yoxdur
@@ -128,17 +128,17 @@ npm run db:reset      # migration-lar + seed
 Köhnə işiniz öz branch-ında qalır, toqquşma olmur. İki dərs arasında nə dəyişdiyini görmək üçün:
 
 ```bash
-git diff origin/ders-19-end origin/ders-20-end
+git diff origin/ders-20-end origin/ders-21-end
 ```
 
 ## Həllər harada?
 
 Ayrıca `solutions` qovluğu yoxdur — həll Git tarixçəsinin özüdür. Hər tapşırıq bir commit-dir,
-məsələn «Dərs 20 · Tapşırıq 1: ?category= filtri — some».
+məsələn «Dərs 21 · Tapşırıq 1: validateRegister».
 
 - **Brauzerdə:** GitHub-da **Commits** → tapşırığın commit-i → yaşıl sətirlər əlavə olunan, qırmızılar silinən koddur
-- **Bütün dərsin fərqi:** `git diff origin/ders-20-start origin/ders-20-end`
-- **Bir faylı həlldən götürmək:** `git checkout origin/ders-20-end -- src/repositories/eventsRepository.ts`
+- **Bütün dərsin fərqi:** `git diff origin/ders-21-start origin/ders-21-end`
+- **Bir faylı həlldən götürmək:** `git checkout origin/ders-21-end -- src/services/authService.ts`
 
 Tapşırıq commit-ləri və `ders-NN-end` dərsdən sonra əlavə olunur. `ders-NN-start` və `ders-NN-end` branch-larında kod yazmayın — öz branch-ınızı açın.
 
